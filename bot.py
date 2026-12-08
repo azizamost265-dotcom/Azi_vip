@@ -58,11 +58,15 @@ def start_ad(chat_id, user):
 def handle_payment_decision(call):
     parts = call.data.split('_')
     action = parts[0]
-    uid = int(parts[1])
     
-    if uid == 0:
-        bot.answer_callback_query(call.id, "Mijoz ID aniqlanmadi! Saytni bot ichidagi tugmadan ochish kerak.", show_alert=True)
+    
+    
+        if not parts[1].isdigit() or int(parts[1]) == 0:
+        bot.answer_callback_query(call.id, "Bu eski chekda mijoz ID aniqlanmagan! Yangi chekni bot ichidagi tugmadan kirib yuboring.", show_alert=True)
         return
+    uid = int(parts[1])
+
+       
 
     if action == 'ok':
         plan = parts[2]
