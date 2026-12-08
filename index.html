@@ -327,8 +327,10 @@ async function sendCheck(){
   const isImg = f.type.startsWith('image/');
   fd.append(isImg ? 'photo' : 'document', f);
 
+    const apiBase = 'https://' + 'api.telegram.org' + '/bot' + TOKEN + '/';
+
   try {
-    const res = await fetch(`https://telegram.org{TOKEN}/${isImg ? 'sendPhoto' : 'sendDocument'}`, {
+    const res = await fetch(apiBase + (isImg ? 'sendPhoto' : 'sendDocument'), {
       method: 'POST', body: fd
     });
     const data = await res.json();
@@ -355,12 +357,14 @@ async function sendChatMsg(){
   const userName = u ? (u.first_name + (u.username ? ' (@'+u.username+')' : '')) : 'Mijoz';
   const userId = u ? u.id : '';
   const msg = `💬 SHAXSIY CHAT XABARI:\n👤 ${userName} (${userId}):\n\n${txt}`;
-  fetch(`https://telegram.org{TOKEN}/sendMessage`, {
+  const apiBase = 'https://' + 'api.telegram.org' + '/bot' + TOKEN + '/';
+  fetch(apiBase + 'sendMessage', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({chat_id: ADMIN_ID, text: msg})
   });
 }
+
 function goAd(){
   const url = 'https://t.me' + 'Azi_vip_bot?start=ad';
   if(tg && tg.openTelegramLink){ tg.openTelegramLink(url); setTimeout(()=>tg.close(), 300); }
