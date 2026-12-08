@@ -268,8 +268,7 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
 <script>
 const tg = window.Telegram ? window.Telegram.WebApp : null;
 if (tg) { tg.expand(); }
-const TOKEN = '9214135047:AAHHL9sHS2-sn-ihW5rYbfXLnOpLmta6ubE';
-const ADMIN_ID = '8052159825';
+const SCRIPT_URL = 'https://' + 'script.google.com/macros/s/' + 'AKfycbzBPqZ_HWRsXAhWkT1dRKk6yrUp6qZr6uTMwGGbMDgLQfagykmxeQD4vA0ixVl3Nxl8Gg/exec';
 let rawS='88000', curPlan='1. VIP (1 oylik)', curTxt="88 000 so'm";
 const u = tg?.initDataUnsafe?.user;
 if(u){
@@ -308,7 +307,7 @@ function fileChosen(inp){
     document.getElementById('up-sub').innerText='Fayl tanlandi. Endi pastdagi tugmani bosing.';
   }
 }
-async function sendCheck(){
+function sendCheck(){
   const f = document.getElementById('chk-file').files[0];
   if(!f){ showToast('Avval chek rasmini yoki PDF faylni tanlang!'); return; }
   const btn = document.getElementById('send-chk-btn');
@@ -321,31 +320,31 @@ async function sendCheck(){
 
   const caption = `🧾 YANGI TO'LOV CHEKI!\n\n👤 Mijoz: ${userName}\n🆔 ID: ${userId}\n📦 Tarif: ${curPlan}\n💰 Summa: ${curTxt}\n🔢 Tranzaksiya ID: ${tx}\n📝 Izoh: ${note}`;
 
-  const fd = new FormData();
-  fd.append('chat_id', ADMIN_ID);
-  fd.append('caption', caption);
-  const isImg = f.type.startsWith('image/');
-  fd.append(isImg ? 'photo' : 'document', f);
-
-    const apiBase = 'https://' + 'api.telegram.org' + '/bot' + TOKEN + '/';
-
-  try {
-    const res = await fetch(apiBase + (isImg ? 'sendPhoto' : 'sendDocument'), {
-      method: 'POST', body: fd
-    });
-    const data = await res.json();
-    if(data.ok){
+  const reader = new FileReader();
+  reader.onload = async function(){
+    const base64 = reader.result.split(',')[1];
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify({
+          type: 'check',
+          fileData: base64,
+          mimeType: f.type || 'image/jpeg',
+          fileName: f.name || 'chek.jpg',
+          caption: caption
+        })
+      });
       if(curPlan === 'Yaqindan tanishish'){ showPage('p-chat'); }
       else { showPage('p-done'); }
-    } else {
-      showToast('Xatolik: ' + data.description);
+    } catch(e){
+      showToast('Xatolik yuz berdi, qayta urinib ko‘ring.');
     }
-  } catch(e){
-    showToast('Internet xatoligi! Qayta urinib ko‘ring.');
-  }
-  btn.disabled = false; btn.innerText = 'Chek yuborish';
+    btn.disabled = false; btn.innerText = 'Chek yuborish';
+  };
+  reader.readAsDataURL(f);
 }
-async function sendChatMsg(){
+function sendChatMsg(){
   const inp = document.getElementById('chat-inp');
   const txt = inp.value.trim();
   if(!txt) return;
@@ -357,14 +356,12 @@ async function sendChatMsg(){
   const userName = u ? (u.first_name + (u.username ? ' (@'+u.username+')' : '')) : 'Mijoz';
   const userId = u ? u.id : '';
   const msg = `💬 SHAXSIY CHAT XABARI:\n👤 ${userName} (${userId}):\n\n${txt}`;
-  const apiBase = 'https://' + 'api.telegram.org' + '/bot' + TOKEN + '/';
-  fetch(apiBase + 'sendMessage', {
+  fetch(SCRIPT_URL, {
     method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({chat_id: ADMIN_ID, text: msg})
+    mode: 'no-cors',
+    body: JSON.stringify({type: 'chat', caption: msg})
   });
 }
-
 function goAd(){
   const url = 'https://t.me' + 'Azi_vip_bot?start=ad';
   if(tg && tg.openTelegramLink){ tg.openTelegramLink(url); setTimeout(()=>tg.close(), 300); }
