@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Aziza vip</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{background:#0b0714;color:#fff;padding-bottom:82px}
@@ -33,6 +33,7 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
 .pdur{font-size:13px;color:#c4b5fd}
 .pold{font-size:14px;text-decoration:line-through;color:#9ca3af;margin:2px 0 14px}
 .btn-pay{width:100%;background:linear-gradient(90deg,#9333ea,#db2777);color:#fff;border:none;padding:14px;border-radius:16px;font-size:15px;font-weight:700;cursor:pointer}
+.btn-pay:disabled{opacity:.5;cursor:not-allowed}
 .meet-card{background:linear-gradient(135deg,#2e1065,#4c1d95);border:1px solid rgba(216,180,254,.35);border-radius:24px;padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .meet-img{width:76px;height:105px;border-radius:18px;object-fit:cover;border:2px solid #f5d0fe;flex-shrink:0}
 .meet-info small{font-size:10px;letter-spacing:1px;color:#f5d0fe;font-weight:700;display:block;margin-bottom:2px}
@@ -47,7 +48,7 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
 .ad-txt p{font-size:12px;color:#a78bfa}
 .page{display:none}
 .top-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.back{width:36px;height:36px;border-radius:50%;background:#1e1338;border:1px solid rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer}
+.back{width:36px;height:36px;border-radius:50%;background:#1e1338;border:1px solid rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer;flex-shrink:0}
 .m-hero{text-align:center;margin-bottom:18px}
 .m-hero img{width:110px;height:135px;border-radius:22px;object-fit:cover;border:2px solid #f59e0b;margin-bottom:10px}
 .m-hero h2{font-size:26px;font-family:Georgia,serif;font-style:italic}
@@ -68,10 +69,25 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
 .sum-box strong{font-size:21px;display:block}
 .step-n{min-width:22px;height:22px;border-radius:50%;background:rgba(192,38,211,.25);color:#f0abfc;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
 .warn{background:rgba(255,255,255,.04);border-radius:14px;padding:12px;font-size:12px;color:#c4b5fd;margin-top:8px}
+.steps-bar{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.st-done{color:#4ade80}
+.st-act{background:#db2777;color:#fff;padding:4px 10px;border-radius:12px}
+.st-wait{color:#9ca3af}
+.upload-box{border:2px dashed rgba(219,39,119,.5);background:rgba(219,39,119,.06);border-radius:20px;padding:28px 16px;text-align:center;cursor:pointer;margin-bottom:16px}
+.up-ic{width:48px;height:48px;background:#db2777;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:10px}
+.inp-lbl{font-size:13px;font-weight:700;margin-bottom:6px;display:block;color:#e9d5ff}
+.inp-f{width:100%;background:#160d29;border:1px solid rgba(168,85,247,.3);border-radius:14px;padding:13px;color:#fff;font-size:14px;margin-bottom:14px;outline:none}
+.inp-f:focus{border-color:#db2777}
+.chat-area{background:#120a24;border:1px solid rgba(168,85,247,.25);border-radius:20px;padding:14px;min-height:260px;max-height:360px;overflow-y:auto;margin-bottom:12px;display:flex;flex-direction:column;gap:10px}
+.msg-bot{background:#231442;padding:10px 14px;border-radius:16px 16px 16px 4px;font-size:13px;max-width:85%;align-self:flex-start}
+.msg-me{background:linear-gradient(90deg,#9333ea,#db2777);padding:10px 14px;border-radius:16px 16px 4px 16px;font-size:13px;max-width:85%;align-self:flex-end}
+.chat-bar{display:flex;gap:8px}
+.chat-bar input{flex:1;background:#160d29;border:1px solid rgba(168,85,247,.35);border-radius:14px;padding:12px;color:#fff;font-size:14px;outline:none}
+.chat-bar button{background:#db2777;color:#fff;border:none;padding:0 18px;border-radius:14px;font-weight:700;cursor:pointer}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#120a24;border-top:1px solid rgba(168,85,247,.25);display:flex;justify-content:space-around;padding:10px 0 14px;max-width:480px;margin:0 auto;z-index:50}
 .nitem{text-align:center;font-size:11px;color:#9ca3af;font-weight:600;cursor:pointer}
 .nitem.act{color:#d946ef}
-.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#9333ea;color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:700;display:none;z-index:99}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#9333ea;color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:700;display:none;z-index:99;text-align:center}
 </style>
 </head>
 <body>
@@ -119,7 +135,7 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
         <div class="meet-from">400 000 so'm dan</div>
       </div>
     </div>
-    <div class="ad-box" onclick="goBot('ad')">
+    <div class="ad-box" onclick="goAd()">
       <div class="ad-l">
         <div class="ad-ic">📢</div>
         <div class="ad-txt"><h4>Reklama berish</h4><p>Reklama uchun bosing va bot chatiga yozing!!!</p></div>
@@ -127,6 +143,7 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
       <span>›</span>
     </div>
   </div>
+
   <div id="p-meet" class="page">
     <div class="top-bar"><button class="back" onclick="showPage('p-home')">‹</button><b>Shaxsiy tanishuv</b></div>
     <div class="m-hero">
@@ -149,8 +166,10 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
       <div><b style="font-size:16px">Man bilan yaqindan tanishing 💋</b><div style="font-size:12px;color:#c4b5fd;margin-top:4px">To‘lovdan so‘ng shaxsiy uchrashuv vaqti va joyini kelishib olamiz.</div></div>
       <div style="text-align:right;min-width:115px"><b style="font-size:17px;color:#fbbf24">400 000 so'm</b><div><span style="background:#c026d3;font-size:10px;padding:2px 6px;border-radius:6px">-35%</span> <s style="font-size:11px;color:#9ca3af">615 000</s></div></div>
     </div>
+    <div style="text-align:center;font-size:12px;color:#d8b4fe;margin-bottom:8px">chek tasdiqlangach, chat shu yerda ochiladi</div>
     <button class="btn-gold" style="width:100%;padding:15px;font-size:15px" onclick="goPay('Yaqindan tanishish','400 000 so\'m','400000')">🔒 Oldindan to‘lov — 400 000 so'm</button>
   </div>
+
   <div id="p-pay" class="page">
     <div class="top-bar"><button class="back" onclick="showPage('p-home')">‹</button><span id="pay-plan" style="font-size:13px;color:#c4b5fd"></span></div>
     <h2 style="font-size:22px;margin-bottom:14px">Kartaga to‘lov qiling</h2>
@@ -172,8 +191,57 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
       <div class="srow"><div class="step-n">4</div><span>Admin pul tushganini tekshiradi — tasdiqlangach kanal havolasi botga keladi.</span></div>
       <div class="warn">🛡 Chek rasmi to‘lov isboti hisoblanmaydi — admin pul haqiqatan tushganini tekshiradi.</div>
     </div>
-    <button class="btn-pay" onclick="goBot('receipt')">🧾 To‘ladim — chekni yuborish</button>
+    <button class="btn-pay" onclick="showPage('p-check')">🧾 To‘ladim — chekni yuborish</button>
   </div>
+
+  <div id="p-check" class="page">
+    <div class="top-bar">
+      <button class="back" onclick="showPage('p-pay')">‹</button>
+      <div class="steps-bar">
+        <span class="st-done">✓ To‘lov</span><span>—</span>
+        <span class="st-act">2 Chek</span><span>—</span>
+        <span class="st-wait">3 Tasdiq</span>
+      </div>
+    </div>
+    <h2 style="font-size:24px;margin-bottom:6px">Chekni yuboring</h2>
+    <p style="font-size:13px;color:#c4b5fd;margin-bottom:16px">To‘lov cheki (skrinshot yoki PDF) — <b id="chk-sum" style="color:#fff">88 000 so'm</b>. Summa va sana ko‘rinib tursin.</p>
+    
+    <input type="file" id="chk-file" accept="image/*,.pdf" style="display:none" onchange="fileChosen(this)">
+    <div class="upload-box" onclick="document.getElementById('chk-file').click()">
+      <div class="up-ic">🖼</div>
+      <div id="up-title" style="font-size:16px;font-weight:700;margin-bottom:4px">Chekni tanlash</div>
+      <div id="up-sub" style="font-size:12px;color:#a78bfa">Galereya, kamera yoki fayl • 10 MB gacha</div>
+    </div>
+
+    <label class="inp-lbl">Tranzaksiya ID (ixtiyoriy)</label>
+    <input type="text" class="inp-f" id="chk-tx" placeholder="Masalan, 4512 8890 1234">
+
+    <label class="inp-lbl">Izoh (ixtiyoriy)</label>
+    <input type="text" class="inp-f" id="chk-note" placeholder="Qaysi ilova orqali to‘ladingiz va hokazo">
+
+    <div class="warn" style="margin-bottom:16px">🛡 Chekingizni faqat adminlar ko‘radi. Soxta yoki boshqa to‘lovning cheki rad etiladi.</div>
+    <button class="btn-pay" id="send-chk-btn" onclick="sendCheck()">Chek yuborish</button>
+  </div>
+  <div id="p-done" class="page">
+    <div class="box" style="text-align:center;padding:24px 18px;margin-top:10px">
+      <div style="font-size:44px;margin-bottom:10px">⏳</div>
+      <h2 style="margin-bottom:8px">Chek adminga yuborildi!</h2>
+      <p style="font-size:13px;color:#c4b5fd;margin-bottom:16px">Admin to‘lovni tekshirmoqda. Shaxsiy chat shu yerda ochildi:</p>
+      <button class="btn-gold" style="width:100%;padding:13px;font-size:15px" onclick="showPage('p-chat')">💬 Shaxsiy chatga o‘tish</button>
+    </div>
+  </div>
+
+  <div id="p-chat" class="page">
+    <div class="top-bar"><button class="back" onclick="showPage('p-home')">‹</button><b>💬 Aziza vip 🇰🇿 (Shaxsiy chat)</b></div>
+    <div class="chat-area" id="chat-box">
+      <div class="msg-bot">Assalomu alaykum! Chekingiz qabul qilindi. Admin tasdiqlashi bilan shu yerda vaqt va joyni kelishib olamiz 😊💋</div>
+    </div>
+    <div class="chat-bar">
+      <input type="text" id="chat-inp" placeholder="Xabar yozing...">
+      <button onclick="sendChatMsg()">➤</button>
+    </div>
+  </div>
+
   <div id="p-subs" class="page">
     <h2 style="margin-bottom:14px">🎟 Obunalarim</h2>
     <div class="box" style="text-align:center;padding:30px">
@@ -181,6 +249,7 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
       <button class="btn-neon" onclick="showPage('p-home')">Tariflarni ko‘rish</button>
     </div>
   </div>
+
   <div id="p-prof" class="page">
     <h2 style="margin-bottom:14px">👤 Profil</h2>
     <div class="box">
@@ -189,47 +258,113 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
     </div>
   </div>
 </div>
+
 <div class="nav">
   <div class="nitem act" id="n-home" onclick="showPage('p-home')">🏠<br>Kanallar</div>
   <div class="nitem" id="n-subs" onclick="showPage('p-subs')">🎟<br>Obunalarim</div>
   <div class="nitem" id="n-prof" onclick="showPage('p-prof')">👤<br>Profil</div>
 </div>
+
 <script>
 const tg = window.Telegram ? window.Telegram.WebApp : null;
 if (tg) { tg.expand(); }
-let rawS='88000';
+const TOKEN = '9214135047:AAHHL9sHS2-sn-ihW5rYbfXLnOpLmta6ubE';
+const ADMIN_ID = '8052159825';
+let rawS='88000', curPlan='1. VIP (1 oylik)', curTxt="88 000 so'm";
 const u = tg?.initDataUnsafe?.user;
-if(u){document.getElementById('u-name').innerText=u.first_name||'Foydalanuvchi';document.getElementById('u-id').innerText=u.id;}
+if(u){
+  document.getElementById('u-name').innerText = (u.first_name||'') + (u.username ? ' (@'+u.username+')' : '');
+  document.getElementById('u-id').innerText = u.id;
+}
 function showPage(id){
   document.querySelectorAll('#p-home,.page').forEach(e=>e.style.display='none');
   document.getElementById(id).style.display='block';
   document.querySelectorAll('.nitem').forEach(e=>e.classList.remove('act'));
-  if(id==='p-home'||id==='p-meet'||id==='p-pay')document.getElementById('n-home').classList.add('act');
+  if(['p-home','p-meet','p-pay','p-check','p-done','p-chat'].includes(id))document.getElementById('n-home').classList.add('act');
   if(id==='p-subs')document.getElementById('n-subs').classList.add('act');
   if(id==='p-prof')document.getElementById('n-prof').classList.add('act');
   window.scrollTo(0,0);
 }
 function goPay(plan,txt,num){
-  rawS=num;
+  rawS=num; curPlan=plan; curTxt=txt;
   document.getElementById('pay-plan').innerText=plan;
   document.getElementById('pay-sum').innerText=txt;
   document.getElementById('st-sum').innerText=txt;
+  document.getElementById('chk-sum').innerText=txt;
   showPage('p-pay');
 }
 function cp(t){
   navigator.clipboard.writeText(t);
-  const el=document.getElementById('toast');
-  el.innerText='Nusxa olindi: '+t;el.style.display='block';
-  setTimeout(()=>el.style.display='none',2000);
+  showToast('Nusxa olindi: '+t);
 }
-function goBot(type){
-  const url = 'https://t.me/' + 'Azi_vip_bot?start=' + type;
-  if(tg && tg.openTelegramLink){
-    tg.openTelegramLink(url);
-    setTimeout(()=>tg.close(), 300);
-  } else {
-    window.location.href=url;
+function showToast(msg){
+  const el=document.getElementById('toast');
+  el.innerText=msg; el.style.display='block';
+  setTimeout(()=>el.style.display='none',2500);
+}
+function fileChosen(inp){
+  if(inp.files && inp.files[0]){
+    document.getElementById('up-title').innerText='✅ ' + inp.files[0].name;
+    document.getElementById('up-sub').innerText='Fayl tanlandi. Endi pastdagi tugmani bosing.';
   }
+}
+async function sendCheck(){
+  const f = document.getElementById('chk-file').files[0];
+  if(!f){ showToast('Avval chek rasmini yoki PDF faylni tanlang!'); return; }
+  const btn = document.getElementById('send-chk-btn');
+  btn.disabled = true; btn.innerText = 'Yuborilmoqda...';
+
+  const userName = u ? (u.first_name + (u.username ? ' (@'+u.username+')' : '')) : 'Noma’lum';
+  const userId = u ? u.id : 'Aniqlanmadi';
+  const tx = document.getElementById('chk-tx').value || 'Kiritilmadi';
+  const note = document.getElementById('chk-note').value || 'Yo‘q';
+
+  const caption = `🧾 YANGI TO'LOV CHEKI!\n\n👤 Mijoz: ${userName}\n🆔 ID: ${userId}\n📦 Tarif: ${curPlan}\n💰 Summa: ${curTxt}\n🔢 Tranzaksiya ID: ${tx}\n📝 Izoh: ${note}`;
+
+  const fd = new FormData();
+  fd.append('chat_id', ADMIN_ID);
+  fd.append('caption', caption);
+  const isImg = f.type.startsWith('image/');
+  fd.append(isImg ? 'photo' : 'document', f);
+
+  try {
+    const res = await fetch(`https://telegram.org{TOKEN}/${isImg ? 'sendPhoto' : 'sendDocument'}`, {
+      method: 'POST', body: fd
+    });
+    const data = await res.json();
+    if(data.ok){
+      if(curPlan === 'Yaqindan tanishish'){ showPage('p-chat'); }
+      else { showPage('p-done'); }
+    } else {
+      showToast('Xatolik: ' + data.description);
+    }
+  } catch(e){
+    showToast('Internet xatoligi! Qayta urinib ko‘ring.');
+  }
+  btn.disabled = false; btn.innerText = 'Chek yuborish';
+}
+async function sendChatMsg(){
+  const inp = document.getElementById('chat-inp');
+  const txt = inp.value.trim();
+  if(!txt) return;
+  const box = document.getElementById('chat-box');
+  box.innerHTML += `<div class="msg-me">${txt}</div>`;
+  inp.value = '';
+  box.scrollTop = box.scrollHeight;
+
+  const userName = u ? (u.first_name + (u.username ? ' (@'+u.username+')' : '')) : 'Mijoz';
+  const userId = u ? u.id : '';
+  const msg = `💬 SHAXSIY CHAT XABARI:\n👤 ${userName} (${userId}):\n\n${txt}`;
+  fetch(`https://telegram.org{TOKEN}/sendMessage`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({chat_id: ADMIN_ID, text: msg})
+  });
+}
+function goAd(){
+  const url = 'https://t.me' + 'Azi_vip_bot?start=ad';
+  if(tg && tg.openTelegramLink){ tg.openTelegramLink(url); setTimeout(()=>tg.close(), 300); }
+  else { window.location.href = url; }
 }
 </script>
 </body>
