@@ -2,145 +2,237 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>AZI VIP</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Aziza vip</title>
 <script src="https://telegram.org"></script>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: #f4f5f7; color: #111827; padding-bottom: 85px; }
-  .container { max-width: 480px; margin: 0 auto; padding: 14px; }
-  .banner { background: linear-gradient(135deg, #fff 0%, #ffe4ec 100%); border-radius: 22px; padding: 20px; margin-bottom: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
-  .badge-top { display: inline-block; background: #ffe4ec; color: #e11d48; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px; }
-  .banner h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; color: #111; }
-  .banner p { font-size: 13px; color: #6b7280; margin-bottom: 14px; }
-  .btn-main { background: #e11d48; color: #fff; border: none; padding: 11px 20px; border-radius: 14px; font-weight: 700; font-size: 14px; cursor: pointer; }
-  .sec-head { display: flex; justify-content: space-between; align-items: center; margin: 16px 4px 12px; font-weight: 800; font-size: 17px; }
-  .sec-head span { font-size: 13px; color: #6b7280; font-weight: 600; }
-  .vip-card { border-radius: 24px; padding: 20px; color: #fff; margin-bottom: 16px; position: relative; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
-  .c1 { background: linear-gradient(145deg, #1f1c2c, #928dab); }
-  .c2 { background: linear-gradient(145deg, #2b102f, #b91d73); }
-  .c3 { background: linear-gradient(145deg, #141e30, #8e0e00); }
-  .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 55px; }
-  .tag-prem { background: rgba(0,0,0,0.45); padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-  .tag-disc { background: #e11d48; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
-  .vip-title { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
-  .vip-sub { font-size: 13px; opacity: 0.85; margin-bottom: 14px; }
-  .price-row { display: flex; align-items: baseline; gap: 8px; }
-  .price-now { font-size: 23px; font-weight: 800; }
-  .price-dur { font-size: 13px; opacity: 0.85; }
-  .price-old { font-size: 14px; text-decoration: line-through; opacity: 0.6; margin: 2px 0 16px; }
-  .btn-pay { width: 100%; background: linear-gradient(90deg, #e11d48, #be123c); color: #fff; border: none; padding: 14px; border-radius: 16px; font-size: 15px; font-weight: 700; cursor: pointer; }
-  .ad-box { background: #fff; border-radius: 20px; padding: 16px; display: flex; align-items: center; justify-content: space-between; margin-top: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); cursor: pointer; }
-  .ad-left { display: flex; align-items: center; gap: 12px; }
-  .ad-icon { width: 44px; height: 44px; background: #ffe4ec; color: #e11d48; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; }
-  .ad-text h4 { font-size: 15px; font-weight: 700; }
-  .ad-text p { font-size: 12px; color: #6b7280; }
-  #pay-page { display: none; }
-  .back-btn { background: none; border: none; font-size: 16px; font-weight: 700; color: #111; margin-bottom: 14px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
-  .bank-card { background: linear-gradient(135deg, #0f766e, #065f46); color: #fff; border-radius: 22px; padding: 22px; margin-bottom: 16px; box-shadow: 0 10px 25px rgba(6,95,70,0.25); }
-  .bank-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; font-weight: 800; letter-spacing: 1px; }
-  .card-num-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
-  .card-num { font-size: 20px; font-weight: 700; letter-spacing: 1.5px; }
-  .copy-btn { background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
-  .holder-lbl { font-size: 10px; opacity: 0.75; text-transform: uppercase; }
-  .holder-name { font-size: 15px; font-weight: 700; margin-top: 2px; }
-  .amount-box { background: #fff; border-radius: 18px; padding: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-  .amount-box span { font-size: 12px; color: #6b7280; display: block; }
-  .amount-box strong { font-size: 20px; font-weight: 800; color: #111; }
-  .copy-dark { background: #f3f4f6; border: none; padding: 9px 14px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; }
-  .steps { background: #fff; border-radius: 20px; padding: 18px; margin-bottom: 16px; }
-  .steps h3 { font-size: 15px; font-weight: 800; margin-bottom: 12px; color: #e11d48; }
-  .step { display: flex; gap: 10px; margin-bottom: 12px; font-size: 13px; color: #374151; line-height: 1.4; }
-  .step-n { min-width: 22px; height: 22px; background: #ffe4ec; color: #e11d48; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
-  .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; justify-content: space-around; padding: 10px 0 14px; border-top: 1px solid #e5e7eb; max-width: 480px; margin: 0 auto; }
-  .nav-item { text-align: center; font-size: 11px; color: #6b7280; font-weight: 600; cursor: pointer; }
-  .nav-item.active { color: #e11d48; }
-  .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #111; color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 13px; display: none; z-index: 99; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#0b0714;color:#fff;padding-bottom:82px}
+.wrap{max-width:480px;margin:0 auto;padding:14px}
+.hero{background:radial-gradient(circle at top right,#3b1361,#160b29 70%);border:1px solid rgba(168,85,247,.3);border-radius:24px;padding:20px;margin-bottom:18px;position:relative;overflow:hidden}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(168,85,247,.2);border:1px solid rgba(168,85,247,.4);color:#e9d5ff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:10px}
+.hero h1{font-size:23px;font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.verify{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;background:#a855f7;color:#fff;border-radius:50%;font-size:11px}
+.hero p{font-size:13px;color:#c4b5fd;margin-bottom:14px}
+.btn-neon{background:linear-gradient(90deg,#9333ea,#c026d3);color:#fff;border:none;padding:11px 20px;border-radius:14px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 4px 15px rgba(147,51,234,.4)}
+.sec-t{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 12px;font-weight:800;font-size:17px}
+.sec-t span{font-size:13px;color:#a78bfa}
+.vcard{border-radius:24px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden;border:1px solid rgba(192,132,252,.25);background-size:cover;background-position:center;box-shadow:0 10px 25px rgba(0,0,0,.5)}
+.vcard::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,7,20,.25) 0%,rgba(11,7,20,.88) 65%,#0b0714 100%);z-index:1}
+.vcard>*{position:relative;z-index:2}
+.bg1{background-image:url('IMG_20261208_164031_778.jpg')}
+.bg2{background-image:url('IMG_20261208_164009_371.jpg')}
+.bg3{background-image:url('IMG_20261208_163932_884.jpg')}
+.ctop{display:flex;justify-content:space-between;margin-bottom:85px}
+.t-prem{background:rgba(15,10,28,.75);backdrop-filter:blur(6px);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.15)}
+.t-disc{background:#c026d3;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700}
+.vtitle{font-size:24px;font-weight:800;margin-bottom:3px}
+.vsub{font-size:13px;color:#d8b4fe;margin-bottom:12px}
+.prow{display:flex;align-items:baseline;gap:8px}
+.pnow{font-size:23px;font-weight:800}
+.pdur{font-size:13px;color:#c4b5fd}
+.pold{font-size:14px;text-decoration:line-through;color:#9ca3af;margin:2px 0 14px}
+.btn-pay{width:100%;background:linear-gradient(90deg,#9333ea,#db2777);color:#fff;border:none;padding:14px;border-radius:16px;font-size:15px;font-weight:700;cursor:pointer}
+.meet-card{background:linear-gradient(135deg,#2e1065,#4c1d95);border:1px solid rgba(216,180,254,.35);border-radius:24px;padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.meet-img{width:76px;height:105px;border-radius:18px;object-fit:cover;border:2px solid #f5d0fe;flex-shrink:0}
+.meet-info small{font-size:10px;letter-spacing:1px;color:#f5d0fe;font-weight:700;display:block;margin-bottom:2px}
+.meet-info h3{font-size:21px;font-family:Georgia,serif;font-style:italic;margin-bottom:2px}
+.meet-info p{font-size:12px;color:#e9d5ff;margin-bottom:10px}
+.btn-gold{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#111;border:none;padding:8px 16px;border-radius:14px;font-weight:800;font-size:13px;cursor:pointer;margin-bottom:6px}
+.meet-from{font-size:12px;font-weight:700;color:#fde68a}
+.ad-box{background:#160d29;border:1px solid rgba(168,85,247,.25);border-radius:20px;padding:15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.ad-l{display:flex;align-items:center;gap:12px}
+.ad-ic{width:44px;height:44px;background:rgba(192,38,211,.2);color:#e879f9;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.ad-txt h4{font-size:15px;font-weight:700}
+.ad-txt p{font-size:12px;color:#a78bfa}
+.page{display:none}
+.top-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.back{width:36px;height:36px;border-radius:50%;background:#1e1338;border:1px solid rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer}
+.m-hero{text-align:center;margin-bottom:18px}
+.m-hero img{width:110px;height:135px;border-radius:22px;object-fit:cover;border:2px solid #f59e0b;margin-bottom:10px}
+.m-hero h2{font-size:26px;font-family:Georgia,serif;font-style:italic}
+.m-hero p{font-size:13px;color:#c4b5fd}
+.box{background:#160d29;border:1px solid rgba(168,85,247,.2);border-radius:20px;padding:16px;margin-bottom:14px}
+.box h4{font-size:15px;font-weight:800;margin-bottom:12px}
+.srow{display:flex;gap:12px;margin-bottom:12px;font-size:13px}
+.sic{min-width:30px;height:30px;border-radius:50%;background:rgba(245,158,11,.15);color:#fbbf24;display:flex;align-items:center;justify-content:center;font-weight:700}
+.srow b{display:block;color:#fff;margin-bottom:2px}
+.srow span{color:#a78bfa;font-size:12px}
+.tariff-sel{border:2px solid #f59e0b;background:rgba(245,158,11,.08);border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.uzcard{background:linear-gradient(135deg,#2563eb,#1d4ed8,#4338ca);border-radius:22px;padding:22px;margin-bottom:14px;box-shadow:0 10px 25px rgba(37,99,235,.35)}
+.uc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;font-weight:800;font-style:italic;font-size:18px}
+.uc-num{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.uc-num span{font-size:20px;font-weight:700;letter-spacing:1.5px}
+.cp-btn{background:rgba(255,255,255,.2);border:none;color:#fff;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}
+.sum-box{background:#160d29;border:1px solid rgba(168,85,247,.25);border-radius:18px;padding:15px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sum-box strong{font-size:21px;display:block}
+.step-n{min-width:22px;height:22px;border-radius:50%;background:rgba(192,38,211,.25);color:#f0abfc;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.warn{background:rgba(255,255,255,.04);border-radius:14px;padding:12px;font-size:12px;color:#c4b5fd;margin-top:8px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#120a24;border-top:1px solid rgba(168,85,247,.25);display:flex;justify-content:space-around;padding:10px 0 14px;max-width:480px;margin:0 auto;z-index:50}
+.nitem{text-align:center;font-size:11px;color:#9ca3af;font-weight:600;cursor:pointer}
+.nitem.act{color:#d946ef}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#9333ea;color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:700;display:none;z-index:99}
 </style>
 </head>
 <body>
 <div class="toast" id="toast">Nusxa olindi!</div>
-<div class="container">
-  <div id="home-page">
-    <div class="banner">
-      <div class="badge-top">✨ Premium</div>
-      <h1>AZI VIP shaxsiy boti</h1>
-      <p>Kanalni tanlang, to‘lov qiling va chekni yuboring.</p>
-      <button class="btn-main" onclick="document.getElementById('list').scrollIntoView({behavior:'smooth'})">Obuna bo‘lish ›</button>
+<div class="wrap">
+  <div id="p-home">
+    <div class="hero">
+      <div class="badge">👑 VIP Club</div>
+      <h1>Aziza vip 🇰🇿 <span class="verify">✓</span></h1>
+      <p>Yopiq kanallarga a’zo bo‘ling yoki shaxsiy uchrashuvga yoziling.</p>
+      <button class="btn-neon" onclick="document.getElementById('ch-list').scrollIntoView({behavior:'smooth'})">Obuna bo‘lish ›</button>
     </div>
 
-    <div class="sec-head" id="list">Yopiq kanallar <span>3 ta</span></div>
+    <div class="sec-t" id="ch-list">Yopiq kanallar <span>3 ta</span></div>
 
-    <div class="vip-card c1">
-      <div class="card-top"><span class="tag-prem">✨ Premium</span><span class="tag-disc">🔥 -50% chegirma</span></div>
-      <div class="vip-title">1. VIP</div>
-      <div class="vip-sub">Chegirmaga ulgurib qoling</div>
-      <div class="price-row"><span class="price-now">88 000 so'm</span><span class="price-dur">• 1 oylik</span></div>
-      <div class="price-old">176 000 so'm</div>
-      <button class="btn-pay" onclick="openPay('1. VIP (1 oylik)', '88 000 so\'m', '88000')">💳 To‘lovni davom ettirish</button>
+    <div class="vcard bg1">
+      <div class="ctop"><span class="t-prem">✨ Premium</span><span class="t-disc">🔥 -50% chegirma</span></div>
+      <div class="vtitle">1. VIP</div>
+      <div class="vsub">Chegirmaga ulgurib qoling</div>
+      <div class="prow"><span class="pnow">88 000 so'm</span><span class="pdur">• 1 oylik</span></div>
+      <div class="pold">176 000 so'm</div>
+      <button class="btn-pay" onclick="goPay('1. VIP • 1 oylik','88 000 so\'m','88000')">💳 To‘lovni davom ettirish</button>
     </div>
 
-    <div class="vip-card c2">
-      <div class="card-top"><span class="tag-prem">✨ Premium</span><span class="tag-disc">🔥 -30% chegirma</span></div>
-      <div class="vip-title">2. VIP Gold</div>
-      <div class="vip-sub">Maxsus eksklyuziv kontent</div>
-      <div class="price-row"><span class="price-now">150 000 so'm</span><span class="price-dur">• 1 oylik</span></div>
-      <div class="price-old">215 000 so'm</div>
-      <button class="btn-pay" onclick="openPay('2. VIP Gold (1 oylik)', '150 000 so\'m', '150000')">💳 To‘lovni davom ettirish</button>
+    <div class="vcard bg2">
+      <div class="ctop"><span class="t-prem">✨ Premium</span><span class="t-disc">🔥 -30% chegirma</span></div>
+      <div class="vtitle">2. VIP Gold</div>
+      <div class="vsub">Maxsus eksklyuziv kontent</div>
+      <div class="prow"><span class="pnow">150 000 so'm</span><span class="pdur">• 1 oylik</span></div>
+      <div class="pold">215 000 so'm</div>
+      <button class="btn-pay" onclick="goPay('2. VIP Gold • 1 oylik','150 000 so\'m','150000')">💳 To‘lovni davom ettirish</button>
     </div>
 
-    <div class="vip-card c3">
-      <div class="card-top"><span class="tag-prem">✨ Premium</span><span class="tag-disc">🔥 -22% chegirma</span></div>
-      <div class="vip-title">3. VIP Premium</div>
-      <div class="vip-sub">Barcha yopiq kanallarga cheksiz kirish</div>
-      <div class="price-row"><span class="price-now">300 000 so'm</span><span class="price-dur">• doimiy</span></div>
-      <div class="price-old">385 000 so'm</div>
-      <button class="btn-pay" onclick="openPay('3. VIP Premium (doimiy)', '300 000 so\'m', '300000')">💳 To‘lovni davom ettirish</button>
+    <div class="vcard bg3">
+      <div class="ctop"><span class="t-prem">✨ Premium</span><span class="t-disc">🔥 -22% chegirma</span></div>
+      <div class="vtitle">3. VIP Premium</div>
+      <div class="vsub">Barcha yopiq kanallarga cheksiz kirish</div>
+      <div class="prow"><span class="pnow">300 000 so'm</span><span class="pdur">• doimiy</span></div>
+      <div class="pold">385 000 so'm</div>
+      <button class="btn-pay" onclick="goPay('3. VIP Premium • doimiy','300 000 so\'m','300000')">💳 To‘lovni davom ettirish</button>
     </div>
 
-    <div class="ad-box" onclick="sendAd()">
-      <div class="ad-left">
-        <div class="ad-icon">📢</div>
-        <div class="ad-text">
-          <h4>Reklama berish</h4>
-          <p>Reklama uchun bosing va bot chatiga yozing!</p>
-        </div>
+    <div class="meet-card">
+      <img class="meet-img" src="IMG_20261208_163859_335.jpg" alt="Aziza">
+      <div class="meet-info">
+        <small>MEN BILAN YAQINDAN TANISHING</small>
+        <h3>Aziza vip 🇰🇿</h3>
+        <p>Faqat siz va Aziza vip</p>
+        <button class="btn-gold" onclick="showPage('p-meet')">Kirish →</button>
+        <div class="meet-from">400 000 so'm dan</div>
+      </div>
+    </div>
+
+    <div class="ad-box" onclick="sendBot('ad')">
+      <div class="ad-l">
+        <div class="ad-ic">📢</div>
+        <div class="ad-txt"><h4>Reklama berish</h4><p>Reklama uchun bosing va bot chatiga yozing!!!</p></div>
       </div>
       <span>›</span>
     </div>
   </div>
 
-  <div id="pay-page">
-    <button class="back-btn" onclick="goBack()">← Kartaga to‘lov qiling</button>
-    <div class="bank-card">
-      <div class="bank-top"><span>UZB</span><span>HUMO</span></div>
-      <div class="card-num-row">
-        <span class="card-num">9860 6004 1418 3746</span>
-        <button class="copy-btn" onclick="copyText('9860600414183746')">Nusxa</button>
-      </div>
-      <div class="holder-lbl">Karta egasi</div>
-      <div class="holder-name">MIRZAYEV HAKIMALI</div>
+  <div id="p-meet" class="page">
+   
+    <div class="top-bar"><button class="back" onclick="showPage('p-home')">‹</button><b>Shaxsiy tanishuv</b></div>
+    <div class="m-hero">
+      <img src="IMG_20261208_163859_335.jpg" alt="Aziza">
+      <div style="font-size:11px;letter-spacing:1.5px;color:#fbbf24;font-weight:700">MEN BILAN YAQINDAN TANISHING</div>
+      <h2>Aziza vip 🇰🇿</h2>
+      <p>Faqat siz va Aziza vip</p>
     </div>
-
-    <div class="amount-box">
-      <div><span>To‘lanadigan summa</span><strong id="pay-sum">88 000 so'm</strong></div>
-      <button class="copy-dark" onclick="copyText(rawSum)">Nusxa</button>
+    <div class="box">
+      <h4>Qanday bo‘ladi?</h4>
+      <div class="srow"><div class="sic">💳</div><div><b>Oldindan to‘lov</b><span>Kartaga to‘laysiz va chekni yuborasiz</span></div></div>
+      <div class="srow"><div class="sic">🛡</div><div><b>Tasdiq</b><span>Admin pul tushganini tekshiradi</span></div></div>
+      <div class="srow"><div class="sic">💬</div><div><b>Shaxsiy chat</b><span>Aziza vip bilan chat ochiladi — vaqtni kelishasiz</span></div></div>
     </div>
-
-    <div class="steps">
-      <h3>ⓘ To‘lov tartibi</h3>
-      <div class="step"><div class="step-n">1</div><div>Yuqoridagi kartaga aynan <b id="step-sum">88 000 so'm</b> o‘tkazing (Payme, Click, Uzum orqali).</div></div>
-      <div class="step"><div class="step-n">2</div><div>To‘lov chekini (skrinshot yoki PDF) saqlab qo‘ying.</div></div>
-      <div class="step"><div class="step-n">3</div><div><b>«Chekni yuborish»</b> tugmasini bosing va botga chekni tashlang.</div></div>
-      <div class="step"><div class="step-n">4</div><div>Admin tasdiqlagach, yopiq kanal havolasi botga keladi.</div></div>
+    <div class="box">
+      <h4>Sizni nima kutadi</h4>
+      <div style="font-size:13px;color:#e9d5ff">✅ To‘lov qilganingizdan keyin bilasiz 😊💋</div>
     </div>
+    <div class="tariff-sel">
+      <div><b style="font-size:16px">Man bilan yaqindan tanishing 💋</b><div style="font-size:12px;color:#c4b5fd;margin-top:4px">To‘lovdan so‘ng shaxsiy uchrashuv vaqti va joyini kelishib olamiz.</div></div>
+      <div style="text-align:right;min-width:115px"><b style="font-size:17px;color:#fbbf24">400 000 so'm</b><div><span style="background:#c026d3;font-size:10px;padding:2px 6px;border-radius:6px">-35%</span> <s style="font-size:11px;color:#9ca3af">615 000</s></div></div>
+    </div>
+    <button class="btn-gold" style="width:100%;padding:15px;font-size:15px" onclick="goPay('Yaqindan tanishish • Shaxsiy','400 000 so\'m','400000')">🔒 Oldindan to‘lov — 400 000 so'm</button>
+  </div>
 
-    <button class="btn-pay" onclick="sendReceipt()">📤 Chekni yuborish</button>
+  <div id="p-pay" class="page">
+    <div class="top-bar"><button class="back" onclick="showPage('p-home')">‹</button><span id="pay-plan" style="font-size:13px;color:#c4b5fd"></span></div>
+    <h2 style="font-size:22px;margin-bottom:14px">Kartaga to‘lov qiling</h2>
+    <div class="uzcard">
+      <div class="uc-top"><span>💳</span><span>UZCARD</span></div>
+      <div class="uc-num"><span>5614 6820 1931 0335</span><button class="cp-btn" onclick="cp('5614682019310335')">Nusxa</button></div>
+      <div style="font-size:10px;opacity:.75">KARTA EGASI</div>
+      <div style="font-size:16px;font-weight:800">M. Z</div>
+    </div>
+    <div class="sum-box">
+      <div><span style="font-size:12px;color:#a78bfa">To‘lanadigan summa</span><strong id="pay-sum">88 000 so'm</strong></div>
+      <button class="cp-btn" onclick="cp(rawS)">Nusxa</button>
+    </div>
+    <div class="box">
+      <h4 style="color:#f0abfc">ⓘ To‘lov tartibi</h4>
+      <div class="srow"><div class="step-n">1</div><span>Yuqoridagi kartaga aynan <b id="st-sum" style="display:inline">88 000 so'm</b> o‘tkazing (Payme, Click, Uzum orqali).</span></div>
+      <div class="srow"><div class="step-n">2</div><span>To‘lov chekini (skrinshot yoki PDF) saqlab qo‘ying.</span></div>
+      <div class="srow"><div class="step-n">3</div><span>«To‘ladim — chekni yuborish» tugmasini bosing va chekni yuklang.</span></div>
+      <div class="srow"><div class="step-n">4</div><span>Admin pul tushganini tekshiradi — tasdiqlangach kanal havolasi botga keladi.</span></div>
+      <div class="warn">🛡 Chek rasmi to‘lov isboti hisoblanmaydi — admin pul haqiqatan tushganini tekshiradi.</div>
+    </div>
+    <button class="btn-pay" onclick="sendBot('receipt')">🧾 To‘ladim — chekni yuborish</button>
+  </div>
+
+  <div id="p-subs" class="page">
+    <h2 style="margin-bottom:14px">🎟 Obunalarim</h2>
+    <div class="box" style="text-align:center;padding:30px">
+      <p style="color:#c4b5fd;margin-bottom:14px">Sizda hozircha faol obuna mavjud emas.</p>
+      <button class="btn-neon" onclick="showPage('p-home')">Tariflarni ko‘rish</button>
+    </div>
+  </div>
+
+  <div id="p-prof" class="page">
+    <h2 style="margin-bottom:14px">👤 Profil</h2>
+    <div class="box">
+      <div style="margin-bottom:8px"><span style="color:#a78bfa;font-size:12px">Foydalanuvchi:</span><b id="u-name" style="display:block">Mehmon</b></div>
+      <div><span style="color:#a78bfa;font-size:12px">Telegram ID:</span><b id="u-id" style="display:block">—</b></div>
+    </div>
   </div>
 </div>
 
 <div class="nav">
-  <div class="nav-item active" onclick="goBack()">🏠<br>Kanallar</div>
-  <div class="nav-item" onclick="showToast('Faol obunalar yo‘q')">🎟<br>Obunalarim</div>
+  <div class="nitem act" id="n-home" onclick="showPage('p-home')">🏠<br>Kanallar</div>
+  <div class="nitem" id="n-subs" onclick="showPage('p-subs')">🎟<br>Obunalarim</div>
+  <div class="nitem" id="n-prof" onclick="showPage('p-prof')">👤<br>Profil</div>
+</div>
 
-        
+<script>
+const tg=window.Telegram.WebApp;tg.expand();
+let curPlan='',rawS='88000';
+const u=tg.initDataUnsafe?.user;
+if(u){document.getElementById('u-name').innerText=u.first_name||'Foydalanuvchi';document.getElementById('u-id').innerText=u.id;}
+function showPage(id){
+  document.querySelectorAll('#p-home,.page').forEach(e=>e.style.display='none');
+  document.getElementById(id).style.display='block';
+  document.querySelectorAll('.nitem').forEach(e=>e.classList.remove('act'));
+  if(id==='p-home'||id==='p-meet'||id==='p-pay')document.getElementById('n-home').classList.add('act');
+  if(id==='p-subs')document.getElementById('n-subs').classList.add('act');
+  if(id==='p-prof')document.getElementById('n-prof').classList.add('act');
+  window.scrollTo(0,0);
+}
+function goPay(plan,txt,num){
+  curPlan=plan;rawS=num;
+  document.getElementById('pay-plan').innerText=plan;
+  document.getElementById('pay-sum').innerText=txt;
+  document.getElementById('st-sum').innerText=txt;
+  showPage('p-pay');
+}
+function cp(t){navigator.clipboard.writeText(t);const el=document.getElementById('toast');el.innerText='Nusxa olindi: '+t;el.style.display='block';setTimeout(()=>el.style.display='none',2000);}
+function sendBot(act){
+  tg.sendData(JSON.stringify({action:act,plan:curPlan,amount:rawS}));
+  tg.close();
+}
+</script>
+</body>
+</html>
