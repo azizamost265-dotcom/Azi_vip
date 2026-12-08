@@ -268,7 +268,8 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
 <script>
 const tg = window.Telegram ? window.Telegram.WebApp : null;
 if (tg) { tg.expand(); }
-const SCRIPT_URL = 'https://' + 'script.google.com/macros/s/' + 'AKfycbzBPqZ_HWRsXAhWkT1dRKk6yrUp6qZr6uTMwGGbMDgLQfagykmxeQD4vA0ixVl3Nxl8Gg/exec';
+const SCRIPT_URL = 'https://' + 'script.google.com/macros/s/' + 'AKfycbx2LCYiFpVHx7OJRVsEUdyE4qid6KDMkkaaoDbjNFZTF3rHsXoQB4N1OwGbRUOs-_LuKQ/exec';
+
 let rawS='88000', curPlan='1. VIP (1 oylik)', curTxt="88 000 so'm";
 const u = tg?.initDataUnsafe?.user;
 if(u){
@@ -329,6 +330,9 @@ function sendCheck(){
         mode: 'no-cors',
         body: JSON.stringify({
           type: 'check',
+                    userId: userId,
+          planCode: rawS,
+
           fileData: base64,
           mimeType: f.type || 'image/jpeg',
           fileName: f.name || 'chek.jpg',
