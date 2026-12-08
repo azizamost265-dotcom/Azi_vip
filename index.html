@@ -9,22 +9,22 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{background:#0b0714;color:#fff;padding-bottom:82px}
 .wrap{max-width:480px;margin:0 auto;padding:14px}
-.hero{background:radial-gradient(circle at top right,#3b1361,#160b29 70%);border:1px solid rgba(168,85,247,.3);border-radius:24px;padding:20px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero{background:radial-gradient(circle at top right,#3b1361,#160b29 70%);border:1px solid rgba(168,85,247,.3);border-radius:24px;padding:20px;margin-bottom:18px}
 .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(168,85,247,.2);border:1px solid rgba(168,85,247,.4);color:#e9d5ff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:10px}
 .hero h1{font-size:23px;font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:6px}
 .verify{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;background:#a855f7;color:#fff;border-radius:50%;font-size:11px}
 .hero p{font-size:13px;color:#c4b5fd;margin-bottom:14px}
-.btn-neon{background:linear-gradient(90deg,#9333ea,#c026d3);color:#fff;border:none;padding:11px 20px;border-radius:14px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 4px 15px rgba(147,51,234,.4)}
+.btn-neon{background:linear-gradient(90deg,#9333ea,#c026d3);color:#fff;border:none;padding:11px 20px;border-radius:14px;font-weight:700;font-size:14px;cursor:pointer}
 .sec-t{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 12px;font-weight:800;font-size:17px}
 .sec-t span{font-size:13px;color:#a78bfa}
-.vcard{border-radius:24px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden;border:1px solid rgba(192,132,252,.25);background-size:cover;background-position:center;box-shadow:0 10px 25px rgba(0,0,0,.5)}
-.vcard::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,7,20,.25) 0%,rgba(11,7,20,.88) 65%,#0b0714 100%);z-index:1}
+.vcard{border-radius:24px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden;border:1px solid rgba(192,132,252,.25);background-size:cover;background-position:center}
+.vcard::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,7,20,.2) 0%,rgba(11,7,20,.88) 65%,#0b0714 100%);z-index:1}
 .vcard>*{position:relative;z-index:2}
 .bg1{background-image:url('IMG_20261208_164031_778.jpg')}
-.bg2{background-image:url('IMG_20261208_164009_371.jpg')}
+.bg2{background-image:url('IMG_20261208_164009_321.jpg')}
 .bg3{background-image:url('IMG_20261208_163932_884.jpg')}
 .ctop{display:flex;justify-content:space-between;margin-bottom:85px}
-.t-prem{background:rgba(15,10,28,.75);backdrop-filter:blur(6px);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.15)}
+.t-prem{background:rgba(15,10,28,.75);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.15)}
 .t-disc{background:#c026d3;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700}
 .vtitle{font-size:24px;font-weight:800;margin-bottom:3px}
 .vsub{font-size:13px;color:#d8b4fe;margin-bottom:12px}
@@ -59,7 +59,7 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
 .srow b{display:block;color:#fff;margin-bottom:2px}
 .srow span{color:#a78bfa;font-size:12px}
 .tariff-sel{border:2px solid #f59e0b;background:rgba(245,158,11,.08);border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.uzcard{background:linear-gradient(135deg,#2563eb,#1d4ed8,#4338ca);border-radius:22px;padding:22px;margin-bottom:14px;box-shadow:0 10px 25px rgba(37,99,235,.35)}
+.uzcard{background:linear-gradient(135deg,#2563eb,#1d4ed8,#4338ca);border-radius:22px;padding:22px;margin-bottom:14px}
 .uc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;font-weight:800;font-style:italic;font-size:18px}
 .uc-num{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
 .uc-num span{font-size:20px;font-weight:700;letter-spacing:1.5px}
@@ -84,36 +84,31 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
       <p>Yopiq kanallarga a’zo bo‘ling yoki shaxsiy uchrashuvga yoziling.</p>
       <button class="btn-neon" onclick="document.getElementById('ch-list').scrollIntoView({behavior:'smooth'})">Obuna bo‘lish ›</button>
     </div>
-
     <div class="sec-t" id="ch-list">Yopiq kanallar <span>3 ta</span></div>
-
     <div class="vcard bg1">
       <div class="ctop"><span class="t-prem">✨ Premium</span><span class="t-disc">🔥 -50% chegirma</span></div>
       <div class="vtitle">1. VIP</div>
       <div class="vsub">Chegirmaga ulgurib qoling</div>
       <div class="prow"><span class="pnow">88 000 so'm</span><span class="pdur">• 1 oylik</span></div>
       <div class="pold">176 000 so'm</div>
-      <button class="btn-pay" onclick="goPay('1. VIP • 1 oylik','88 000 so\'m','88000')">💳 To‘lovni davom ettirish</button>
+      <button class="btn-pay" onclick="goPay('1. VIP (1 oylik)','88 000 so\'m','88000')">💳 To‘lovni davom ettirish</button>
     </div>
-
     <div class="vcard bg2">
       <div class="ctop"><span class="t-prem">✨ Premium</span><span class="t-disc">🔥 -30% chegirma</span></div>
       <div class="vtitle">2. VIP Gold</div>
       <div class="vsub">Maxsus eksklyuziv kontent</div>
       <div class="prow"><span class="pnow">150 000 so'm</span><span class="pdur">• 1 oylik</span></div>
       <div class="pold">215 000 so'm</div>
-      <button class="btn-pay" onclick="goPay('2. VIP Gold • 1 oylik','150 000 so\'m','150000')">💳 To‘lovni davom ettirish</button>
+      <button class="btn-pay" onclick="goPay('2. VIP Gold (1 oylik)','150 000 so\'m','150000')">💳 To‘lovni davom ettirish</button>
     </div>
-
     <div class="vcard bg3">
       <div class="ctop"><span class="t-prem">✨ Premium</span><span class="t-disc">🔥 -22% chegirma</span></div>
       <div class="vtitle">3. VIP Premium</div>
       <div class="vsub">Barcha yopiq kanallarga cheksiz kirish</div>
       <div class="prow"><span class="pnow">300 000 so'm</span><span class="pdur">• doimiy</span></div>
       <div class="pold">385 000 so'm</div>
-      <button class="btn-pay" onclick="goPay('3. VIP Premium • doimiy','300 000 so\'m','300000')">💳 To‘lovni davom ettirish</button>
+      <button class="btn-pay" onclick="goPay('3. VIP Premium (doimiy)','300 000 so\'m','300000')">💳 To‘lovni davom ettirish</button>
     </div>
-
     <div class="meet-card">
       <img class="meet-img" src="IMG_20261208_163859_335.jpg" alt="Aziza">
       <div class="meet-info">
@@ -124,8 +119,7 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
         <div class="meet-from">400 000 so'm dan</div>
       </div>
     </div>
-
-    <div class="ad-box" onclick="sendBot('ad')">
+    <div class="ad-box" onclick="goBot('ad')">
       <div class="ad-l">
         <div class="ad-ic">📢</div>
         <div class="ad-txt"><h4>Reklama berish</h4><p>Reklama uchun bosing va bot chatiga yozing!!!</p></div>
@@ -133,9 +127,7 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
       <span>›</span>
     </div>
   </div>
-
   <div id="p-meet" class="page">
-   
     <div class="top-bar"><button class="back" onclick="showPage('p-home')">‹</button><b>Shaxsiy tanishuv</b></div>
     <div class="m-hero">
       <img src="IMG_20261208_163859_335.jpg" alt="Aziza">
@@ -157,9 +149,8 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
       <div><b style="font-size:16px">Man bilan yaqindan tanishing 💋</b><div style="font-size:12px;color:#c4b5fd;margin-top:4px">To‘lovdan so‘ng shaxsiy uchrashuv vaqti va joyini kelishib olamiz.</div></div>
       <div style="text-align:right;min-width:115px"><b style="font-size:17px;color:#fbbf24">400 000 so'm</b><div><span style="background:#c026d3;font-size:10px;padding:2px 6px;border-radius:6px">-35%</span> <s style="font-size:11px;color:#9ca3af">615 000</s></div></div>
     </div>
-    <button class="btn-gold" style="width:100%;padding:15px;font-size:15px" onclick="goPay('Yaqindan tanishish • Shaxsiy','400 000 so\'m','400000')">🔒 Oldindan to‘lov — 400 000 so'm</button>
+    <button class="btn-gold" style="width:100%;padding:15px;font-size:15px" onclick="goPay('Yaqindan tanishish','400 000 so\'m','400000')">🔒 Oldindan to‘lov — 400 000 so'm</button>
   </div>
-
   <div id="p-pay" class="page">
     <div class="top-bar"><button class="back" onclick="showPage('p-home')">‹</button><span id="pay-plan" style="font-size:13px;color:#c4b5fd"></span></div>
     <h2 style="font-size:22px;margin-bottom:14px">Kartaga to‘lov qiling</h2>
@@ -181,9 +172,8 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
       <div class="srow"><div class="step-n">4</div><span>Admin pul tushganini tekshiradi — tasdiqlangach kanal havolasi botga keladi.</span></div>
       <div class="warn">🛡 Chek rasmi to‘lov isboti hisoblanmaydi — admin pul haqiqatan tushganini tekshiradi.</div>
     </div>
-    <button class="btn-pay" onclick="sendBot('receipt')">🧾 To‘ladim — chekni yuborish</button>
+    <button class="btn-pay" onclick="goBot('receipt')">🧾 To‘ladim — chekni yuborish</button>
   </div>
-
   <div id="p-subs" class="page">
     <h2 style="margin-bottom:14px">🎟 Obunalarim</h2>
     <div class="box" style="text-align:center;padding:30px">
@@ -191,7 +181,6 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
       <button class="btn-neon" onclick="showPage('p-home')">Tariflarni ko‘rish</button>
     </div>
   </div>
-
   <div id="p-prof" class="page">
     <h2 style="margin-bottom:14px">👤 Profil</h2>
     <div class="box">
@@ -200,16 +189,14 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
     </div>
   </div>
 </div>
-
 <div class="nav">
   <div class="nitem act" id="n-home" onclick="showPage('p-home')">🏠<br>Kanallar</div>
   <div class="nitem" id="n-subs" onclick="showPage('p-subs')">🎟<br>Obunalarim</div>
   <div class="nitem" id="n-prof" onclick="showPage('p-prof')">👤<br>Profil</div>
 </div>
-
 <script>
 const tg=window.Telegram.WebApp;tg.expand();
-let curPlan='',rawS='88000';
+let rawS='88000';
 const u=tg.initDataUnsafe?.user;
 if(u){document.getElementById('u-name').innerText=u.first_name||'Foydalanuvchi';document.getElementById('u-id').innerText=u.id;}
 function showPage(id){
@@ -222,16 +209,22 @@ function showPage(id){
   window.scrollTo(0,0);
 }
 function goPay(plan,txt,num){
-  curPlan=plan;rawS=num;
+  rawS=num;
   document.getElementById('pay-plan').innerText=plan;
   document.getElementById('pay-sum').innerText=txt;
   document.getElementById('st-sum').innerText=txt;
   showPage('p-pay');
 }
-function cp(t){navigator.clipboard.writeText(t);const el=document.getElementById('toast');el.innerText='Nusxa olindi: '+t;el.style.display='block';setTimeout(()=>el.style.display='none',2000);}
-function sendBot(act){
-  tg.sendData(JSON.stringify({action:act,plan:curPlan,amount:rawS}));
-  tg.close();
+function cp(t){
+  navigator.clipboard.writeText(t);
+  const el=document.getElementById('toast');
+  el.innerText='Nusxa olindi: '+t;el.style.display='block';
+  setTimeout(()=>el.style.display='none',2000);
+}
+function goBot(type){
+  const url='https://t.me;
+  if(tg&&tg.openTelegramLink){tg.openTelegramLink(url);tg.close();}
+  else{window.location.href=url;}
 }
 </script>
 </body>
