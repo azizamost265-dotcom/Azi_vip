@@ -131,3 +131,106 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
     <div class="top-bar"><button class="back" onclick="showPage('p-home')">‹</button><b>Shaxsiy tanishuv</b></div>
     <div class="m-hero">
       <img src="IMG_20261208_163859_335.jpg" alt="Aziza">
+      <div style="font-size:11px;letter-spacing:1.5px;color:#fbbf24;font-weight:700">MEN BILAN YAQINDAN TANISHING</div>
+      <h2>Aziza vip 🇰🇿</h2>
+      <p>Faqat siz va Aziza vip</p>
+    </div>
+    <div class="box">
+      <h4>Qanday bo‘ladi?</h4>
+      <div class="srow"><div class="sic">💳</div><div><b>Oldindan to‘lov</b><span>Kartaga to‘laysiz va chekni yuborasiz</span></div></div>
+      <div class="srow"><div class="sic">🛡</div><div><b>Tasdiq</b><span>Admin pul tushganini tekshiradi</span></div></div>
+      <div class="srow"><div class="sic">💬</div><div><b>Shaxsiy chat</b><span>Aziza vip bilan chat ochiladi — vaqtni kelishasiz</span></div></div>
+    </div>
+    <div class="box">
+      <h4>Sizni nima kutadi</h4>
+      <div style="font-size:13px;color:#e9d5ff">✅ To‘lov qilganingizdan keyin bilasiz 😊💋</div>
+    </div>
+    <div class="tariff-sel">
+      <div><b style="font-size:16px">Man bilan yaqindan tanishing 💋</b><div style="font-size:12px;color:#c4b5fd;margin-top:4px">To‘lovdan so‘ng shaxsiy uchrashuv vaqti va joyini kelishib olamiz.</div></div>
+      <div style="text-align:right;min-width:115px"><b style="font-size:17px;color:#fbbf24">400 000 so'm</b><div><span style="background:#c026d3;font-size:10px;padding:2px 6px;border-radius:6px">-35%</span> <s style="font-size:11px;color:#9ca3af">615 000</s></div></div>
+    </div>
+    <button class="btn-gold" style="width:100%;padding:15px;font-size:15px" onclick="goPay('Yaqindan tanishish','400 000 so\'m','400000')">🔒 Oldindan to‘lov — 400 000 so'm</button>
+  </div>
+  <div id="p-pay" class="page">
+    <div class="top-bar"><button class="back" onclick="showPage('p-home')">‹</button><span id="pay-plan" style="font-size:13px;color:#c4b5fd"></span></div>
+    <h2 style="font-size:22px;margin-bottom:14px">Kartaga to‘lov qiling</h2>
+    <div class="uzcard">
+      <div class="uc-top"><span>💳</span><span>UZCARD</span></div>
+      <div class="uc-num"><span>5614 6820 1931 0335</span><button class="cp-btn" onclick="cp('5614682019310335')">Nusxa</button></div>
+      <div style="font-size:10px;opacity:.75">KARTA EGASI</div>
+      <div style="font-size:16px;font-weight:800">M. Z</div>
+    </div>
+    <div class="sum-box">
+      <div><span style="font-size:12px;color:#a78bfa">To‘lanadigan summa</span><strong id="pay-sum">88 000 so'm</strong></div>
+      <button class="cp-btn" onclick="cp(rawS)">Nusxa</button>
+    </div>
+    <div class="box">
+      <h4 style="color:#f0abfc">ⓘ To‘lov tartibi</h4>
+      <div class="srow"><div class="step-n">1</div><span>Yuqoridagi kartaga aynan <b id="st-sum" style="display:inline">88 000 so'm</b> o‘tkazing (Payme, Click, Uzum orqali).</span></div>
+      <div class="srow"><div class="step-n">2</div><span>To‘lov chekini (skrinshot yoki PDF) saqlab qo‘ying.</span></div>
+      <div class="srow"><div class="step-n">3</div><span>«To‘ladim — chekni yuborish» tugmasini bosing va chekni yuklang.</span></div>
+      <div class="srow"><div class="step-n">4</div><span>Admin pul tushganini tekshiradi — tasdiqlangach kanal havolasi botga keladi.</span></div>
+      <div class="warn">🛡 Chek rasmi to‘lov isboti hisoblanmaydi — admin pul haqiqatan tushganini tekshiradi.</div>
+    </div>
+    <button class="btn-pay" onclick="goBot('receipt')">🧾 To‘ladim — chekni yuborish</button>
+  </div>
+  <div id="p-subs" class="page">
+    <h2 style="margin-bottom:14px">🎟 Obunalarim</h2>
+    <div class="box" style="text-align:center;padding:30px">
+      <p style="color:#c4b5fd;margin-bottom:14px">Sizda hozircha faol obuna mavjud emas.</p>
+      <button class="btn-neon" onclick="showPage('p-home')">Tariflarni ko‘rish</button>
+    </div>
+  </div>
+  <div id="p-prof" class="page">
+    <h2 style="margin-bottom:14px">👤 Profil</h2>
+    <div class="box">
+      <div style="margin-bottom:8px"><span style="color:#a78bfa;font-size:12px">Foydalanuvchi:</span><b id="u-name" style="display:block">Mehmon</b></div>
+      <div><span style="color:#a78bfa;font-size:12px">Telegram ID:</span><b id="u-id" style="display:block">—</b></div>
+    </div>
+  </div>
+</div>
+<div class="nav">
+  <div class="nitem act" id="n-home" onclick="showPage('p-home')">🏠<br>Kanallar</div>
+  <div class="nitem" id="n-subs" onclick="showPage('p-subs')">🎟<br>Obunalarim</div>
+  <div class="nitem" id="n-prof" onclick="showPage('p-prof')">👤<br>Profil</div>
+</div>
+<script>
+const tg = window.Telegram ? window.Telegram.WebApp : null;
+if (tg) { tg.expand(); }
+let rawS='88000';
+const u = tg?.initDataUnsafe?.user;
+if(u){document.getElementById('u-name').innerText=u.first_name||'Foydalanuvchi';document.getElementById('u-id').innerText=u.id;}
+function showPage(id){
+  document.querySelectorAll('#p-home,.page').forEach(e=>e.style.display='none');
+  document.getElementById(id).style.display='block';
+  document.querySelectorAll('.nitem').forEach(e=>e.classList.remove('act'));
+  if(id==='p-home'||id==='p-meet'||id==='p-pay')document.getElementById('n-home').classList.add('act');
+  if(id==='p-subs')document.getElementById('n-subs').classList.add('act');
+  if(id==='p-prof')document.getElementById('n-prof').classList.add('act');
+  window.scrollTo(0,0);
+}
+function goPay(plan,txt,num){
+  rawS=num;
+  document.getElementById('pay-plan').innerText=plan;
+  document.getElementById('pay-sum').innerText=txt;
+  document.getElementById('st-sum').innerText=txt;
+  showPage('p-pay');
+}
+function cp(t){
+  navigator.clipboard.writeText(t);
+  const el=document.getElementById('toast');
+  el.innerText='Nusxa olindi: '+t;el.style.display='block';
+  setTimeout(()=>el.style.display='none',2000);
+}
+function goBot(type){
+  const url='https://t.me;
+  if(tg && tg.openTelegramLink){
+    tg.openTelegramLink(url);
+    setTimeout(()=>tg.close(), 300);
+  } else {
+    window.location.href=url;
+  }
+}
+</script>
+</body>
+</html>
