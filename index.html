@@ -366,11 +366,17 @@ function sendChatMsg(){
     body: JSON.stringify({type: 'chat', caption: msg})
   });
 }
-function goAd(){
-  const url = 'https://t.me' + 'Azi_vip_bot?start=ad';
-  if(tg && tg.openTelegramLink){ tg.openTelegramLink(url); setTimeout(()=>tg.close(), 300); }
-  else { window.location.href = url; }
+function goAd() {
+    const adLink = "https://t.me/Azi_vip_bot?start=ad";
+
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+        window.Telegram.WebApp.openTelegramLink(adLink);
+        window.Telegram.WebApp.close(); // Saytni yopib, darhol bot chatiga o'tkazadi
+    } else {
+        window.open(adLink, "_blank");
+    }
 }
+
 </script>
 </body>
 </html>
