@@ -9,10 +9,13 @@ TOKEN = '9214135047:AAHHL9sHS2-sn-ihW5rYbfXLnOpLmta6ubE'
 ADMIN_ID = 8052159825
 
 LINKS = {
-    '88000': 'https://' + 't.me/+wals0GaOKXYwOWE6',
-    '150000': 'https://' + 't.me/+8gugozyfUjI0NDBi',
-    '300000': 'https://' + 't.me/+tJxGTd1FjKUxMzcy'
+    '88000': 'https://t.me/+wals0GaOKXYwOWE6',
+    '150000': 'https://t.me/+Da6Xj0jFeQcyMWZi',
+    '300000': 'https://t.me/+Da6Xj0jFeQcyMWZi'
 }
+
+    
+
 
 WEBAPP_URL = 'https://' + 'azizamost265-dotcom.github.io/Azi_vip/?v=6'
 
@@ -71,23 +74,26 @@ def handle_payment_decision(call):
     if action == 'ok':
         plan = parts[2]
         if plan == '400000':
-            msg = "✅ *To'lovingiz tasdiqlandi!*\n\nShaxsiy uchrashuv vaqti va joyini kelishish uchun saytdagi shaxsiy chatga yozing 😊💋"
+            msg = "✅ To'lovingiz tasdiqlandi!\n\nShaxsiy uchrashuv vaqti va joyini kelishish uchun saytdagi shaxsiy chatga yozing."
         else:
             link = LINKS.get(plan, LINKS['88000'])
-            msg = f"✅ *To'lovingiz tasdiqlandi!*\n\nQuyidagi maxsus havola orqali yopiq kanalga qo'shilishingiz mumkin:\n👉 {link}"
+            msg = f"✅ To'lovingiz tasdiqlandi!\n\nQuyidagi maxsus havola orqali yopiq kanalga qo'shilishingiz mumkin:\n👉 {link}"
         try:
-            bot.send_message(uid, msg, parse_mode="Markdown")
-            bot.edit_message_caption(call.message.caption + "\n\n✅ *TASDIQLANDI VA HAVOLA YUBORILDI!*", call.message.chat.id, call.message.message_id, parse_mode="Markdown")
+            bot.send_message(uid, msg)
+            bot.edit_message_caption(call.message.caption + "\n\n✅ TASDIQLANDI VA HAVOLA YUBORILDI!", call.message.chat.id, call.message.message_id)
         except Exception as e:
             bot.answer_callback_query(call.id, f"Xatolik: {e}", show_alert=True)
     else:
         try:
-            bot.send_message(uid, "❌ *To'lov chekingiz rad etildi.*\n\nIltimos, to'lovni qayta tekshirib, haqiqiy chekni yuboring.")
-            bot.edit_message_caption(call.message.caption + "\n\n❌ *RAD ETILDI!*", call.message.chat.id, call.message.message_id, parse_mode="Markdown")
-        except Exception as e:
+            bot.send_message(uid, "❌ To'lov chekingiz rad etildi!\n\nIltimos, to'lovni qayta tekshirib, haqiqiy chekni yuboring.")
+            bot.edit_message_caption(call.message.caption + "\n\n❌ RAD ETILDI!", call.message.chat.id, call.message.message_id)
+         except Exception as e:
             bot.answer_callback_query(call.id, f"Xatolik: {e}", show_alert=True)
 
 @bot.callback_query_handler(func=lambda call: call.data.startswith('ad_'))
+
+
+
 def callback_ad(call):
     chat_id = call.message.chat.id
     if call.data == "ad_cancel":
