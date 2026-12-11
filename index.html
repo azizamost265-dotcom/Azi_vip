@@ -112,6 +112,25 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
     <p>Yopiq kanallarga a'zo bo'ling yoki shaxsiy uchrashuvga yoziling.</p>
     <button class="btn-neon" onclick="document.getElementById('ch-list').scrollIntoView({behavior:'smooth'})">Obuna bo'lish</button>
   </div>
+<div class="sec-t" id="ch-preview">VIPdan parcha <span>VIP kanal ichidan</span></div>
+<div class="prev-grid">
+  <div class="prev-item" onclick="goVipPlans()">
+    <img src="IMG_20261208_164031_778.jpg" alt="VIP 1">
+    <div class="prev-overlay"><div class="prev-lock">🔒</div><div class="prev-txt">VIP obuna bilan ochish</div></div>
+  </div>
+  <div class="prev-item" onclick="goVipPlans()">
+    <img src="IMG_20261208_164009_321.jpg" alt="VIP 2">
+    <div class="prev-overlay"><div class="prev-lock">🔒</div><div class="prev-txt">VIP obuna bilan ochish</div></div>
+  </div>
+  <div class="prev-item" onclick="goVipPlans()">
+    <img src="IMG_20261208_163932_884.jpg" alt="VIP 3">
+    <div class="prev-overlay"><div class="prev-lock">🔒</div><div class="prev-txt">VIP obuna bilan ochish</div></div>
+  </div>
+  <div class="prev-item" onclick="goVipPlans()">
+    <img src="IMG_20261208_163859_335.jpg" alt="VIP 4">
+    <div class="prev-overlay"><div class="prev-lock">🔒</div><div class="prev-txt">VIP obuna bilan ochish</div></div>
+  </div>
+</div>
 
   <div class="sec-t" id="ch-list">Yopiq kanallar <span>3 ta</span></div>
 
@@ -150,25 +169,7 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
     <button class="btn-pay" id="btn-p3" onclick="goPay('3. VIP Premium (doimiy)','300 000 so\'m','300000')">To'lovni davom ettirish</button>
   </div>
 
-  <div class="sec-t" id="ch-preview">VIPdan parcha <span>VIP kanal ichidan</span></div>
-  <div class="prev-grid">
-    <div class="prev-item" onclick="goVipPlans()">
-      <img src="IMG_20261208_164031_778.jpg" alt="VIP 1">
-      <div class="prev-overlay"><div class="prev-lock">🔒</div><div class="prev-txt">VIP obuna bilan ochish</div></div>
-    </div>
-    <div class="prev-item" onclick="goVipPlans()">
-      <img src="IMG_20261208_164009_321.jpg" alt="VIP 2">
-      <div class="prev-overlay"><div class="prev-lock">🔒</div><div class="prev-txt">VIP obuna bilan ochish</div></div>
-    </div>
-    <div class="prev-item" onclick="goVipPlans()">
-      <img src="IMG_20261208_163932_884.jpg" alt="VIP 3">
-      <div class="prev-overlay"><div class="prev-lock">🔒</div><div class="prev-txt">VIP obuna bilan ochish</div></div>
-    </div>
-    <div class="prev-item" onclick="goVipPlans()">
-      <img src="IMG_20261208_163859_335.jpg" alt="VIP 4">
-      <div class="prev-overlay"><div class="prev-lock">🔒</div><div class="prev-txt">VIP obuna bilan ochish</div></div>
-    </div>
-  </div>
+
 
   <div class="meet-card">
     <img class="meet-img" src="IMG_20261208_163859_335.jpg" alt="Aziza">
@@ -356,7 +357,15 @@ function goVipPlans(){
   showToast('Avval VIPga qo‘shiling 🔒');
   document.getElementById('ch-list').scrollIntoView({behavior:'smooth'});
 }
-function showPage(id){
+function goAd(){
+  if (tg) {
+    tg.openTelegramLink('https://t.me');
+  } else {
+    window.open('https://t.me', '_blank');
+  }
+}
+
+  function showPage(id){
   document.querySelectorAll('#p-home,.page').forEach(e=>e.style.display='none');
   document.getElementById(id).style.display='block';
   document.querySelectorAll('.nitem').forEach(e=>e.classList.remove('act'));
@@ -410,6 +419,8 @@ function sendCheck(){
       const base64 = reader.result.split(',')[1];
       fetch(SCRIPT_URL, {
         method: 'POST',
+              mode: 'no-cors',
+
         body: JSON.stringify({
           file: base64,
           fileName: f.name,
