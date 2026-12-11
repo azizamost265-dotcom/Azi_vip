@@ -4,42 +4,53 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Aziza vip</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+document.write('<scr'+'ipt src="https://' + 'telegram.org' + '/js/telegram-web-app.js"></scr'+'ipt>');
+</script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{background:#0b0714;color:#fff;padding-bottom:82px}
 .wrap{max-width:480px;margin:0 auto;padding:14px}
-.hero{background:radial-gradient(circle at top right,#3b1361,#160b29 70%);border:1px solid rgba(168,85,247,.3);border-radius:24px;padding:20px;margin-bottom:18px}
-.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(168,85,247,.2);border:1px solid rgba(168,85,247,.4);color:#e9d5ff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:10px}
+.hero{background:radial-gradient(circle at top right,#3b1361,#160b29 70%);border:1px solid rgba(168,85,247,.3);border-radius:24px;padding:20px;margin-bottom:16px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(168,85,247,.2);border:1px solid rgba(168,85,247,.4);color:#e9d5ff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;margin-bottom:10px}
 .hero h1{font-size:23px;font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:6px}
 .verify{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;background:#a855f7;color:#fff;border-radius:50%;font-size:11px}
 .hero p{font-size:13px;color:#c4b5fd;margin-bottom:14px}
 .btn-neon{background:linear-gradient(90deg,#9333ea,#c026d3);color:#fff;border:none;padding:11px 20px;border-radius:14px;font-weight:700;font-size:14px;cursor:pointer}
 .sec-t{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 12px;font-weight:800;font-size:17px}
 .sec-t span{font-size:13px;color:#a78bfa}
-.vcard{border-radius:24px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden;border:1px solid rgba(192,132,252,.25);background-size:cover;background-position:center}
-.vcard::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,7,20,.2) 0%,rgba(11,7,20,.88) 65%,#0b0714 100%);z-index:1}
+.vcard{border-radius:24px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden;border:1px solid rgba(192,132,252,.35);background-size:cover;background-position:center}
+.vcard::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,7,20,.2) 0%,rgba(11,7,20,.88) 70%,#0b0714 100%);z-index:1}
 .vcard>*{position:relative;z-index:2}
 .bg1{background-image:url('IMG_20261208_164031_778.jpg')}
 .bg2{background-image:url('IMG_20261208_164009_321.jpg')}
 .bg3{background-image:url('IMG_20261208_163932_884.jpg')}
-.ctop{display:flex;justify-content:space-between;margin-bottom:85px}
-.t-prem{background:rgba(15,10,28,.75);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.15)}
+.ctop{display:flex;justify-content:space-between;align-items:center;margin-bottom:85px;gap:6px;flex-wrap:wrap}
+.t-prem{background:rgba(15,10,28,.75);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:800;border:1px solid rgba(255,255,255,.15)}
 .t-disc{background:#c026d3;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700}
+.t-live{background:rgba(16,185,129,.22);border:1px solid rgba(16,185,129,.5);color:#6ee7b7;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
 .vtitle{font-size:24px;font-weight:800;margin-bottom:3px}
 .vsub{font-size:13px;color:#d8b4fe;margin-bottom:12px}
 .prow{display:flex;align-items:baseline;gap:8px}
 .pnow{font-size:23px;font-weight:800}
 .pdur{font-size:13px;color:#c4b5fd}
 .pold{font-size:14px;text-decoration:line-through;color:#9ca3af;margin:2px 0 14px}
-.btn-pay{width:100%;background:linear-gradient(90deg,#9333ea,#db2777);color:#fff;border:none;padding:14px;border-radius:16px;font-size:15px;font-weight:700;cursor:pointer}
+.btn-pay{width:100%;background:linear-gradient(90deg,#9333ea,#db2777);color:#fff;border:none;padding:14px;border-radius:16px;font-size:15px;font-weight:800;cursor:pointer}
 .btn-pay:disabled{opacity:.5;cursor:not-allowed}
-.meet-card{background:linear-gradient(135deg,#2e1065,#4c1d95);border:1px solid rgba(216,180,254,.35);border-radius:24px;padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.prev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.prev-item{position:relative;height:155px;border-radius:18px;overflow:hidden;border:1px solid rgba(168,85,247,.35);cursor:pointer;background:#160b29}
+.prev-item img{width:100%;height:100%;object-fit:cover;filter:blur(12px) brightness(.72);transform:scale(1.1)}
+.prev-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;background:rgba(11,7,20,.35)}
+.prev-lock{font-size:22px;margin-bottom:4px}
+.prev-txt{font-size:11px;font-weight:700;color:#f3e8ff;background:rgba(147,51,234,.8);padding:4px 10px;border-radius:12px}
+.disc-banner{background:linear-gradient(90deg,#be185d,#7e22ce);border-radius:16px;padding:12px 14px;margin-bottom:14px;font-size:13px;font-weight:700;text-align:center;display:none}
+.meet-card{background:linear-gradient(135deg,#2e1065,#4c1d95);border:1px solid rgba(216,180,254,.35);border-radius:24px;padding:16px;display:flex;gap:14px;align-items:center;margin-bottom:16px}
 .meet-img{width:76px;height:105px;border-radius:18px;object-fit:cover;border:2px solid #f5d0fe;flex-shrink:0}
 .meet-info small{font-size:10px;letter-spacing:1px;color:#f5d0fe;font-weight:700;display:block;margin-bottom:2px}
 .meet-info h3{font-size:21px;font-family:Georgia,serif;font-style:italic;margin-bottom:2px}
 .meet-info p{font-size:12px;color:#e9d5ff;margin-bottom:10px}
-.btn-gold{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#111;border:none;padding:8px 16px;border-radius:14px;font-weight:800;font-size:13px;cursor:pointer;margin-bottom:6px}
+.btn-gold{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#111;border:none;padding:8px 16px;border-radius:14px;font-weight:800;font-size:13px;cursor:pointer}
 .meet-from{font-size:12px;font-weight:700;color:#fde68a}
 .ad-box{background:#160d29;border:1px solid rgba(168,85,247,.25);border-radius:20px;padding:15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
 .ad-l{display:flex;align-items:center;gap:12px}
@@ -48,18 +59,18 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
 .ad-txt p{font-size:12px;color:#a78bfa}
 .page{display:none}
 .top-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.back{width:36px;height:36px;border-radius:50%;background:#1e1338;border:1px solid rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer;flex-shrink:0}
+.back{width:36px;height:36px;border-radius:50%;background:#1e1338;border:1px solid rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer}
 .m-hero{text-align:center;margin-bottom:18px}
-.m-hero img{width:110px;height:135px;border-radius:22px;object-fit:cover;border:2px solid #f59e0b;margin-bottom:10px}
+.m-hero img{width:110px;height:135px;border-radius:22px;object-fit:cover;border:2px solid #f5d0fe;margin-bottom:10px}
 .m-hero h2{font-size:26px;font-family:Georgia,serif;font-style:italic}
 .m-hero p{font-size:13px;color:#c4b5fd}
 .box{background:#160d29;border:1px solid rgba(168,85,247,.2);border-radius:20px;padding:16px;margin-bottom:14px}
 .box h4{font-size:15px;font-weight:800;margin-bottom:12px}
 .srow{display:flex;gap:12px;margin-bottom:12px;font-size:13px}
 .sic{min-width:30px;height:30px;border-radius:50%;background:rgba(245,158,11,.15);color:#fbbf24;display:flex;align-items:center;justify-content:center;font-weight:700}
-.srow b{display:block;color:#fff;margin-bottom:2px}
+.srow b{display:block;font-size:14px;margin-bottom:2px}
 .srow span{color:#a78bfa;font-size:12px}
-.tariff-sel{border:2px solid #f59e0b;background:rgba(245,158,11,.08);border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.tariff-sel{border:2px solid #f59e0b;background:rgba(245,158,11,.08);border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .uzcard{background:linear-gradient(135deg,#2563eb,#1d4ed8,#4338ca);border-radius:22px;padding:22px;margin-bottom:14px}
 .uc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;font-weight:800;font-style:italic;font-size:18px}
 .uc-num{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
@@ -67,214 +78,283 @@ body{background:#0b0714;color:#fff;padding-bottom:82px}
 .cp-btn{background:rgba(255,255,255,.2);border:none;color:#fff;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}
 .sum-box{background:#160d29;border:1px solid rgba(168,85,247,.25);border-radius:18px;padding:15px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .sum-box strong{font-size:21px;display:block}
-.step-n{min-width:22px;height:22px;border-radius:50%;background:rgba(192,38,211,.25);color:#f0abfc;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.step-n{min-width:22px;height:22px;border-radius:50%;background:rgba(192,38,211,.25);color:#f0abfc;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
 .warn{background:rgba(255,255,255,.04);border-radius:14px;padding:12px;font-size:12px;color:#c4b5fd;margin-top:8px}
-.steps-bar{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.steps-bar{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
 .st-done{color:#4ade80}
 .st-act{background:#db2777;color:#fff;padding:4px 10px;border-radius:12px}
 .st-wait{color:#9ca3af}
-.upload-box{border:2px dashed rgba(219,39,119,.5);background:rgba(219,39,119,.06);border-radius:20px;padding:28px 16px;text-align:center;cursor:pointer;margin-bottom:16px}
+.upload-box{border:2px dashed rgba(219,39,119,.5);background:rgba(219,39,119,.06);border-radius:20px;padding:28px 16px;text-align:center;cursor:pointer;margin:14px 0}
 .up-ic{width:48px;height:48px;background:#db2777;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:10px}
 .inp-lbl{font-size:13px;font-weight:700;margin-bottom:6px;display:block;color:#e9d5ff}
 .inp-f{width:100%;background:#160d29;border:1px solid rgba(168,85,247,.3);border-radius:14px;padding:13px;color:#fff;font-size:14px;margin-bottom:14px;outline:none}
 .inp-f:focus{border-color:#db2777}
-.chat-area{background:#120a24;border:1px solid rgba(168,85,247,.25);border-radius:20px;padding:14px;min-height:260px;max-height:360px;overflow-y:auto;margin-bottom:12px;display:flex;flex-direction:column;gap:10px}
+.chat-area{background:#120a24;border:1px solid rgba(168,85,247,.25);border-radius:20px;padding:14px;min-height:260px;max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .msg-bot{background:#231442;padding:10px 14px;border-radius:16px 16px 16px 4px;font-size:13px;max-width:85%;align-self:flex-start}
 .msg-me{background:linear-gradient(90deg,#9333ea,#db2777);padding:10px 14px;border-radius:16px 16px 4px 16px;font-size:13px;max-width:85%;align-self:flex-end}
 .chat-bar{display:flex;gap:8px}
-.chat-bar input{flex:1;background:#160d29;border:1px solid rgba(168,85,247,.35);border-radius:14px;padding:12px;color:#fff;font-size:14px;outline:none}
+.chat-bar input{flex:1;background:#160d29;border:1px solid rgba(168,85,247,.35);border-radius:14px;padding:12px;color:#fff;outline:none}
 .chat-bar button{background:#db2777;color:#fff;border:none;padding:0 18px;border-radius:14px;font-weight:700;cursor:pointer}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#120a24;border-top:1px solid rgba(168,85,247,.25);display:flex;justify-content:space-around;padding:10px 0 14px;max-width:480px;margin:0 auto;z-index:50}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#120a24;border-top:1px solid rgba(168,85,247,.25);display:flex;justify-content:space-around;padding:10px 0 14px;z-index:50}
 .nitem{text-align:center;font-size:11px;color:#9ca3af;font-weight:600;cursor:pointer}
 .nitem.act{color:#d946ef}
-.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#9333ea;color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:700;display:none;z-index:99;text-align:center}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#9333ea;color:#fff;padding:10px 18px;border-radius:14px;font-size:13px;font-weight:700;z-index:99;display:none}
 </style>
 </head>
 <body>
 <div class="toast" id="toast">Nusxa olindi!</div>
 <div class="wrap">
-  <div id="p-home">
-    <div class="hero">
-      <div class="badge">👑 VIP Club</div>
-      <h1>Aziza vip 🇰🇿 <span class="verify">✓</span></h1>
-      <p>Yopiq kanallarga a’zo bo‘ling yoki shaxsiy uchrashuvga yoziling.</p>
-      <button class="btn-neon" onclick="document.getElementById('ch-list').scrollIntoView({behavior:'smooth'})">Obuna bo‘lish ›</button>
+<div id="p-home">
+  <div class="disc-banner" id="disc-banner">🎁 Maxsus 10% chegirma faollashtirildi!</div>
+  <div class="hero">
+    <div class="badge">👑 VIP Club</div>
+    <h1>Aziza vip <span class="verify">✓</span></h1>
+    <p>Yopiq kanallarga a'zo bo'ling yoki shaxsiy uchrashuvga yoziling.</p>
+    <button class="btn-neon" onclick="document.getElementById('ch-list').scrollIntoView({behavior:'smooth'})">Obuna bo'lish</button>
+  </div>
+
+  <div class="sec-t" id="ch-list">Yopiq kanallar <span>3 ta</span></div>
+
+  <div class="vcard bg1">
+    <div class="ctop"><span class="t-prem">✨ Premium</span><span class="t-disc" id="d-tag-1">50% chegirma</span></div>
+    <div class="vtitle">1. VIP</div>
+    <div class="vsub">Chegirmaga ulgurib qoling</div>
+    <div class="prow"><span class="pnow" id="p-val-1">88 000 so'm</span><span class="pdur">/ 1 oylik</span></div>
+    <div class="pold">176 000 so'm</div>
+    <button class="btn-pay" id="btn-p1" onclick="goPay('1. VIP (1 oylik)','88 000 so\'m','88000')">To'lovni davom ettirish</button>
+  </div>
+
+  <div class="vcard bg2">
+    <div class="ctop">
+      <span class="t-prem">✨ Premium</span>
+      <span class="t-live">🟢 <b class="live-cnt">1 420</b> obunachi</span>
+      <span class="t-disc" id="d-tag-2">30% chegirma</span>
     </div>
-    <div class="sec-t" id="ch-list">Yopiq kanallar <span>3 ta</span></div>
-    <div class="vcard bg1">
-      <div class="ctop"><span class="t-prem">✨ Premium</span><span class="t-disc">🔥 -50% chegirma</span></div>
-      <div class="vtitle">1. VIP</div>
-      <div class="vsub">Chegirmaga ulgurib qoling</div>
-      <div class="prow"><span class="pnow">88 000 so'm</span><span class="pdur">• 1 oylik</span></div>
-      <div class="pold">176 000 so'm</div>
-      <button class="btn-pay" onclick="goPay('1. VIP (1 oylik)','88 000 so\'m','88000')">💳 To‘lovni davom ettirish</button>
+    <div class="vtitle">2. VIP Gold</div>
+    <div class="vsub">Maxsus eksklyuziv kontent</div>
+    <div class="prow"><span class="pnow" id="p-val-2">150 000 so'm</span><span class="pdur">/ 1 oylik</span></div>
+    <div class="pold">215 000 so'm</div>
+    <button class="btn-pay" id="btn-p2" onclick="goPay('2. VIP Gold (1 oylik)','150 000 so\'m','150000')">To'lovni davom ettirish</button>
+  </div>
+
+  <div class="vcard bg3">
+    <div class="ctop">
+      <span class="t-prem">✨ Premium</span>
+      <span class="t-live">🟢 <b class="live-cnt">1 420</b> obunachi</span>
+      <span class="t-disc" id="d-tag-3">22% chegirma</span>
     </div>
-    <div class="vcard bg2">
-      <div class="ctop"><span class="t-prem">✨ Premium</span><span class="t-disc">🔥 -30% chegirma</span></div>
-      <div class="vtitle">2. VIP Gold</div>
-      <div class="vsub">Maxsus eksklyuziv kontent</div>
-      <div class="prow"><span class="pnow">150 000 so'm</span><span class="pdur">• 1 oylik</span></div>
-      <div class="pold">215 000 so'm</div>
-      <button class="btn-pay" onclick="goPay('2. VIP Gold (1 oylik)','150 000 so\'m','150000')">💳 To‘lovni davom ettirish</button>
+    <div class="vtitle">3. VIP Premium</div>
+    <div class="vsub">Barcha yopiq kanallarga cheksiz kirish</div>
+    <div class="prow"><span class="pnow" id="p-val-3">300 000 so'm</span><span class="pdur">/ doimiy</span></div>
+    <div class="pold">385 000 so'm</div>
+    <button class="btn-pay" id="btn-p3" onclick="goPay('3. VIP Premium (doimiy)','300 000 so\'m','300000')">To'lovni davom ettirish</button>
+  </div>
+
+  <div class="sec-t" id="ch-preview">VIPdan parcha <span>VIP kanal ichidan</span></div>
+  <div class="prev-grid">
+    <div class="prev-item" onclick="goVipPlans()">
+      <img src="IMG_20261208_164031_778.jpg" alt="VIP 1">
+      <div class="prev-overlay"><div class="prev-lock">🔒</div><div class="prev-txt">VIP obuna bilan ochish</div></div>
     </div>
-    <div class="vcard bg3">
-      <div class="ctop"><span class="t-prem">✨ Premium</span><span class="t-disc">🔥 -22% chegirma</span></div>
-      <div class="vtitle">3. VIP Premium</div>
-      <div class="vsub">Barcha yopiq kanallarga cheksiz kirish</div>
-      <div class="prow"><span class="pnow">300 000 so'm</span><span class="pdur">• doimiy</span></div>
-      <div class="pold">385 000 so'm</div>
-      <button class="btn-pay" onclick="goPay('3. VIP Premium (doimiy)','300 000 so\'m','300000')">💳 To‘lovni davom ettirish</button>
+    <div class="prev-item" onclick="goVipPlans()">
+      <img src="IMG_20261208_164009_321.jpg" alt="VIP 2">
+      <div class="prev-overlay"><div class="prev-lock">🔒</div><div class="prev-txt">VIP obuna bilan ochish</div></div>
     </div>
-    <div class="meet-card">
-      <img class="meet-img" src="IMG_20261208_163859_335.jpg" alt="Aziza">
-      <div class="meet-info">
-        <small>MEN BILAN YAQINDAN TANISHING</small>
-        <h3>Aziza vip 🇰🇿</h3>
-        <p>Faqat siz va Aziza vip</p>
+    <div class="prev-item" onclick="goVipPlans()">
+      <img src="IMG_20261208_163932_884.jpg" alt="VIP 3">
+      <div class="prev-overlay"><div class="prev-lock">🔒</div><div class="prev-txt">VIP obuna bilan ochish</div></div>
+    </div>
+    <div class="prev-item" onclick="goVipPlans()">
+      <img src="IMG_20261208_163859_335.jpg" alt="VIP 4">
+      <div class="prev-overlay"><div class="prev-lock">🔒</div><div class="prev-txt">VIP obuna bilan ochish</div></div>
+    </div>
+  </div>
+
+  <div class="meet-card">
+    <img class="meet-img" src="IMG_20261208_163859_335.jpg" alt="Aziza">
+    <div class="meet-info">
+      <small>MEN BILAN YAQINDAN TANISHING</small>
+      <h3>Aziza vip</h3>
+      <p>Faqat siz va Aziza vip</p>
+      <div style="display:flex;align-items:center;gap:10px">
         <button class="btn-gold" onclick="showPage('p-meet')">Kirish →</button>
         <div class="meet-from">400 000 so'm dan</div>
       </div>
     </div>
-    <div class="ad-box" onclick="goAd()">
-      <div class="ad-l">
-        <div class="ad-ic">📢</div>
-        <div class="ad-txt"><h4>Reklama berish</h4><p>Reklama uchun bosing va bot chatiga yozing!!!</p></div>
-      </div>
-      <span>›</span>
-    </div>
   </div>
 
-  <div id="p-meet" class="page">
-    <div class="top-bar"><button class="back" onclick="showPage('p-home')">‹</button><b>Shaxsiy tanishuv</b></div>
-    <div class="m-hero">
-      <img src="IMG_20261208_163859_335.jpg" alt="Aziza">
-      <div style="font-size:11px;letter-spacing:1.5px;color:#fbbf24;font-weight:700">MEN BILAN YAQINDAN TANISHING</div>
-      <h2>Aziza vip 🇰🇿</h2>
-      <p>Faqat siz va Aziza vip</p>
+  <div class="ad-box" onclick="goAd()">
+    <div class="ad-l">
+      <div class="ad-ic">📢</div>
+      <div class="ad-txt"><h4>Reklama berish</h4><p>Reklama uchun bosing va bot chatiga yozing!</p></div>
     </div>
-    <div class="box">
-      <h4>Qanday bo‘ladi?</h4>
-      <div class="srow"><div class="sic">💳</div><div><b>Oldindan to‘lov</b><span>Kartaga to‘laysiz va chekni yuborasiz</span></div></div>
-      <div class="srow"><div class="sic">🛡</div><div><b>Tasdiq</b><span>Admin pul tushganini tekshiradi</span></div></div>
-      <div class="srow"><div class="sic">💬</div><div><b>Shaxsiy chat</b><span>Aziza vip bilan chat ochiladi — vaqtni kelishasiz</span></div></div>
-    </div>
-    <div class="box">
-      <h4>Sizni nima kutadi</h4>
-      <div style="font-size:13px;color:#e9d5ff">✅ To‘lov qilganingizdan keyin bilasiz 😊💋</div>
-    </div>
-    <div class="tariff-sel">
-      <div><b style="font-size:16px">Man bilan yaqindan tanishing 💋</b><div style="font-size:12px;color:#c4b5fd;margin-top:4px">To‘lovdan so‘ng shaxsiy uchrashuv vaqti va joyini kelishib olamiz.</div></div>
-      <div style="text-align:right;min-width:115px"><b style="font-size:17px;color:#fbbf24">400 000 so'm</b><div><span style="background:#c026d3;font-size:10px;padding:2px 6px;border-radius:6px">-35%</span> <s style="font-size:11px;color:#9ca3af">615 000</s></div></div>
-    </div>
-    <div style="text-align:center;font-size:12px;color:#d8b4fe;margin-bottom:8px">chek tasdiqlangach, chat shu yerda ochiladi</div>
-    <button class="btn-gold" style="width:100%;padding:15px;font-size:15px" onclick="goPay('Yaqindan tanishish','400 000 so\'m','400000')">🔒 Oldindan to‘lov — 400 000 so'm</button>
+    <span style="color:#a78bfa;font-size:18px">›</span>
   </div>
+</div>
 
-  <div id="p-pay" class="page">
-    <div class="top-bar"><button class="back" onclick="showPage('p-home')">‹</button><span id="pay-plan" style="font-size:13px;color:#c4b5fd"></span></div>
-    <h2 style="font-size:22px;margin-bottom:14px">Kartaga to‘lov qiling</h2>
-    <div class="uzcard">
-      <div class="uc-top"><span>💳</span><span>UZCARD</span></div>
-      <div class="uc-num"><span>5614 6820 1931 0335</span><button class="cp-btn" onclick="cp('5614682019310335')">Nusxa</button></div>
-      <div style="font-size:10px;opacity:.75">KARTA EGASI</div>
-      <div style="font-size:16px;font-weight:800">M. Z</div>
-    </div>
-    <div class="sum-box">
-      <div><span style="font-size:12px;color:#a78bfa">To‘lanadigan summa</span><strong id="pay-sum">88 000 so'm</strong></div>
-      <button class="cp-btn" onclick="cp(rawS)">Nusxa</button>
-    </div>
-    <div class="box">
-      <h4 style="color:#f0abfc">ⓘ To‘lov tartibi</h4>
-      <div class="srow"><div class="step-n">1</div><span>Yuqoridagi kartaga aynan <b id="st-sum" style="display:inline">88 000 so'm</b> o‘tkazing (Payme, Click, Uzum orqali).</span></div>
-      <div class="srow"><div class="step-n">2</div><span>To‘lov chekini (skrinshot yoki PDF) saqlab qo‘ying.</span></div>
-      <div class="srow"><div class="step-n">3</div><span>«To‘ladim — chekni yuborish» tugmasini bosing va chekni yuklang.</span></div>
-      <div class="srow"><div class="step-n">4</div><span>Admin pul tushganini tekshiradi — tasdiqlangach kanal havolasi botga keladi.</span></div>
-      <div class="warn">🛡 Chek rasmi to‘lov isboti hisoblanmaydi — admin pul haqiqatan tushganini tekshiradi.</div>
-    </div>
-    <button class="btn-pay" onclick="showPage('p-check')">🧾 To‘ladim — chekni yuborish</button>
+<div id="p-meet" class="page">
+  <div class="top-bar"><button class="back" onclick="showPage('p-home')">‹</button><b>Shaxsiy tanishuv</b></div>
+  <div class="m-hero">
+    <img src="IMG_20261208_163859_335.jpg" alt="Aziza">
+    <div style="font-size:11px;letter-spacing:1.5px;color:#fbbf24;font-weight:700">MEN BILAN YAQINDAN TANISHING</div>
+    <h2>Aziza vip</h2>
+    <p>Faqat siz va Aziza vip</p>
   </div>
-
-  <div id="p-check" class="page">
-    <div class="top-bar">
-      <button class="back" onclick="showPage('p-pay')">‹</button>
-      <div class="steps-bar">
-        <span class="st-done">✓ To‘lov</span><span>—</span>
-        <span class="st-act">2 Chek</span><span>—</span>
-        <span class="st-wait">3 Tasdiq</span>
-      </div>
-    </div>
-    <h2 style="font-size:24px;margin-bottom:6px">Chekni yuboring</h2>
-    <p style="font-size:13px;color:#c4b5fd;margin-bottom:16px">To‘lov cheki (skrinshot yoki PDF) — <b id="chk-sum" style="color:#fff">88 000 so'm</b>. Summa va sana ko‘rinib tursin.</p>
-    
-    <input type="file" id="chk-file" accept="image/*,.pdf" style="display:none" onchange="fileChosen(this)">
-    <div class="upload-box" onclick="document.getElementById('chk-file').click()">
-      <div class="up-ic">🖼</div>
-      <div id="up-title" style="font-size:16px;font-weight:700;margin-bottom:4px">Chekni tanlash</div>
-      <div id="up-sub" style="font-size:12px;color:#a78bfa">Galereya, kamera yoki fayl • 10 MB gacha</div>
-    </div>
-
-    <label class="inp-lbl">Tranzaksiya ID (ixtiyoriy)</label>
-    <input type="text" class="inp-f" id="chk-tx" placeholder="Masalan, 4512 8890 1234">
-
-    <label class="inp-lbl">Izoh (ixtiyoriy)</label>
-    <input type="text" class="inp-f" id="chk-note" placeholder="Qaysi ilova orqali to‘ladingiz va hokazo">
-
-    <div class="warn" style="margin-bottom:16px">🛡 Chekingizni faqat adminlar ko‘radi. Soxta yoki boshqa to‘lovning cheki rad etiladi.</div>
-    <button class="btn-pay" id="send-chk-btn" onclick="sendCheck()">Chek yuborish</button>
+  <div class="box">
+    <h4>Qanday bo'ladi?</h4>
+    <div class="srow"><div class="sic">1</div><div><b>Oldindan to'lov</b><span>Kartaga to'laysiz va chekni yuborasiz</span></div></div>
+    <div class="srow"><div class="sic">2</div><div><b>Tasdiqlash</b><span>Admin pul tushganini tekshiradi</span></div></div>
+    <div class="srow"><div class="sic">3</div><div><b>Shaxsiy chat</b><span>Aziza vip bilan chat ochiladi — vaqtni kelishasiz</span></div></div>
   </div>
-  <div id="p-done" class="page">
-    <div class="box" style="text-align:center;padding:24px 18px;margin-top:10px">
-      <div style="font-size:44px;margin-bottom:10px">⏳</div>
-      <h2 style="margin-bottom:8px">Chek adminga yuborildi!</h2>
-      <p style="font-size:13px;color:#c4b5fd;margin-bottom:16px">Admin to‘lovni tekshirmoqda. Shaxsiy chat shu yerda ochildi:</p>
-      <button class="btn-gold" style="width:100%;padding:13px;font-size:15px" onclick="showPage('p-chat')">💬 Shaxsiy chatga o‘tish</button>
+  <div class="box">
+    <h4>Sizni nima kutadi</h4>
+    <div style="font-size:13px;color:#e9d5ff">✓ To'lov qilganingizdan keyin bilasiz 😉</div>
+  </div>
+  <div class="tariff-sel">
+    <div><b style="font-size:16px">Men bilan yaqindan tanishing 😍</b><div style="font-size:12px;color:#c4b5fd;margin-top:3px">1 marta</div></div>
+    <div style="text-align:right;min-width:115px"><b style="font-size:17px;color:#fbbf24">400 000 so'm</b><div style="font-size:11px;color:#4ade80;margin-top:3px">✓ Tanlandi</div></div>
+  </div>
+  <div style="text-align:center;font-size:12px;color:#d8b4fe;margin-bottom:8px">Chek tasdiqlangach, chat shu yerda ochiladi</div>
+  <button class="btn-gold" style="width:100%;padding:15px;font-size:15px" onclick="goPay('Yaqindan tanishish','400 000 so\'m','400000')">To'lovga o'tish →</button>
+</div>
+<div id="p-pay" class="page">
+  <div class="top-bar"><button class="back" onclick="showPage('p-home')">‹</button><span id="pay-plan" style="font-size:13px;color:#c4b5fd"></span></div>
+  <h2 style="font-size:22px;margin-bottom:14px">Kartaga to'lov qiling</h2>
+  <div class="uzcard">
+    <div class="uc-top"><span>💳</span><span>UZCARD</span></div>
+    <div class="uc-num"><span>5614 6820 1931 0335</span><button class="cp-btn" onclick="cp('5614682019310335')">Nusxa</button></div>
+    <div style="font-size:10px;opacity:.75">KARTA EGASI</div>
+    <div style="font-size:16px;font-weight:800">M. Z</div>
+  </div>
+  <div class="sum-box">
+    <div><span style="font-size:12px;color:#a78bfa">To'lanadigan summa</span><strong id="pay-sum">88 000 so'm</strong></div>
+    <button class="cp-btn" onclick="cp(rawS)">Nusxa</button>
+  </div>
+  <div class="box">
+    <h4 style="color:#f0abfc">To'lov tartibi</h4>
+    <div class="srow"><div class="step-n">1</div><div><span>Yuqoridagi kartaga aynan <b id="st-sum" style="display:inline"></b> o'tkazing</span></div></div>
+    <div class="srow"><div class="step-n">2</div><div><span>To'lov chekini (skrinshot yoki PDF) saqlab qo'ying</span></div></div>
+    <div class="srow"><div class="step-n">3</div><div><span>«To'ladim — chekni yuborish» tugmasini bosing va chekni yuklang</span></div></div>
+    <div class="srow"><div class="step-n">4</div><div><span>Admin pul tushganini tekshiradi — tasdiqlangach kanal havolasi beriladi</span></div></div>
+    <div class="warn">⚠️ Chek rasmi to'lov isboti hisoblanmaydi — admin pul haqiqatan tushganini tekshiradi.</div>
+  </div>
+  <button class="btn-pay" onclick="showPage('p-check')">✓ To'ladim — chekni yuborish</button>
+</div>
+
+<div id="p-check" class="page">
+  <div class="top-bar">
+    <button class="back" onclick="showPage('p-pay')">‹</button>
+    <div class="steps-bar">
+      <span class="st-done">✓ To'lov</span><span>›</span>
+      <span class="st-act">2 Chek</span><span>›</span>
+      <span class="st-wait">3 Tasdiq</span>
     </div>
   </div>
-
-  <div id="p-chat" class="page">
-    <div class="top-bar"><button class="back" onclick="showPage('p-home')">‹</button><b>💬 Aziza vip 🇰🇿 (Shaxsiy chat)</b></div>
-    <div class="chat-area" id="chat-box">
-      <div class="msg-bot">Assalomu alaykum! Chekingiz qabul qilindi. Admin tasdiqlashi bilan shu yerda vaqt va joyni kelishib olamiz 😊💋</div>
-    </div>
-    <div class="chat-bar">
-      <input type="text" id="chat-inp" placeholder="Xabar yozing...">
-      <button onclick="sendChatMsg()">➤</button>
-    </div>
+  <h2 style="font-size:24px;margin-bottom:6px">Chekni yuboring</h2>
+  <p style="font-size:13px;color:#c4b5fd;margin-bottom:10px">To'lov cheki (skrinshot yoki PDF) — <b id="chk-sum" style="color:#fff"></b></p>
+  <input type="file" id="chk-file" accept="image/*,.pdf" style="display:none" onchange="fileChosen(this)">
+  <div class="upload-box" onclick="document.getElementById('chk-file').click()">
+    <div class="up-ic">📤</div>
+    <div id="up-title" style="font-size:16px;font-weight:700;margin-bottom:4px">Chekni tanlash</div>
+    <div id="up-sub" style="font-size:12px;color:#a78bfa">Galereya, kamera yoki fayl • 10 MB gacha</div>
   </div>
+  <label class="inp-lbl">Tranzaksiya ID (ixtiyoriy)</label>
+  <input type="text" class="inp-f" id="chk-tx" placeholder="Masalan, 4512 8890 1234">
+  <label class="inp-lbl">Izoh (ixtiyoriy)</label>
+  <input type="text" class="inp-f" id="chk-note" placeholder="Qaysi ilova orqali to'ladingiz va hokazo">
+  <div class="warn" style="margin-bottom:16px">🛡️ Chekingizni faqat adminlar ko'radi. Soxta yoki boshqa to'lovning chekini yuborish bloklanishga olib keladi.</div>
+  <button class="btn-pay" id="send-chk-btn" onclick="sendCheck()">Chek yuborish</button>
+</div>
 
-  <div id="p-subs" class="page">
-    <h2 style="margin-bottom:14px">🎟 Obunalarim</h2>
-    <div class="box" style="text-align:center;padding:30px">
-      <p style="color:#c4b5fd;margin-bottom:14px">Sizda hozircha faol obuna mavjud emas.</p>
-      <button class="btn-neon" onclick="showPage('p-home')">Tariflarni ko‘rish</button>
-    </div>
+<div id="p-done" class="page">
+  <div class="box" style="text-align:center;padding:24px 18px;margin-top:10px">
+    <div style="font-size:44px;margin-bottom:10px">⏳</div>
+    <h2 style="margin-bottom:8px">Chek adminga yuborildi!</h2>
+    <p style="font-size:13px;color:#c4b5fd;margin-bottom:16px">Admin to'lovni tekshirmoqda. Shaxsiy chat shu yerda ochiladi, kanal havolasi esa bot chatiga yuboriladi.</p>
+    <button class="btn-gold" style="width:100%;padding:13px;font-size:15px" onclick="showPage('p-chat')">💬 Shaxsiy chatga o'tish</button>
   </div>
+</div>
 
-  <div id="p-prof" class="page">
-    <h2 style="margin-bottom:14px">👤 Profil</h2>
-    <div class="box">
-      <div style="margin-bottom:8px"><span style="color:#a78bfa;font-size:12px">Foydalanuvchi:</span><b id="u-name" style="display:block">Mehmon</b></div>
-      <div><span style="color:#a78bfa;font-size:12px">Telegram ID:</span><b id="u-id" style="display:block">—</b></div>
-    </div>
+<div id="p-chat" class="page">
+  <div class="top-bar"><button class="back" onclick="showPage('p-home')">‹</button><b>👑 Aziza vip <span style="font-size:11px;color:#4ade80">(Shaxsiy chat)</span></b></div>
+  <div class="chat-area" id="chat-box">
+    <div class="msg-bot">Assalomu alaykum! Chekingiz qabul qilindi. Admin tasdiqlashi bilan shu yerda vaqt va joyni kelishib olamiz 😊</div>
   </div>
+  <div class="chat-bar">
+    <input type="text" id="chat-inp" placeholder="Xabar yozing...">
+    <button onclick="sendChatMsg()">➤</button>
+  </div>
+</div>
+
+<div id="p-subs" class="page">
+  <h2 style="margin-bottom:14px">👑 Obunalarim</h2>
+  <div class="box" style="text-align:center;padding:30px">
+    <p style="color:#c4b5fd;margin-bottom:14px">Sizda hozircha faol obuna mavjud emas.</p>
+    <button class="btn-neon" onclick="showPage('p-home')">Tariflarni ko'rish</button>
+  </div>
+</div>
+
+<div id="p-prof" class="page">
+  <h2 style="margin-bottom:14px">👤 Profil</h2>
+  <div class="box">
+    <div style="margin-bottom:8px"><span style="color:#a78bfa;font-size:12px">Foydalanuvchi:</span><b id="u-name" style="display:block">Foydalanuvchi</b></div>
+    <div><span style="color:#a78bfa;font-size:12px">Telegram ID:</span><b id="u-id" style="display:block">—</b></div>
+  </div>
+</div>
 </div>
 
 <div class="nav">
   <div class="nitem act" id="n-home" onclick="showPage('p-home')">🏠<br>Kanallar</div>
-  <div class="nitem" id="n-subs" onclick="showPage('p-subs')">🎟<br>Obunalarim</div>
+  <div class="nitem" id="n-subs" onclick="showPage('p-subs')">👑<br>Obunalar</div>
   <div class="nitem" id="n-prof" onclick="showPage('p-prof')">👤<br>Profil</div>
 </div>
 
 <script>
 const tg = window.Telegram ? window.Telegram.WebApp : null;
 if (tg) { tg.expand(); }
-const SCRIPT_URL = 'https://' + 'script.google.com/macros/s/' + 'AKfycbx2LCYiFpVHx7OJRVsEUdyE4qid6KDMkkaaoDbjNFZTF3rHsXoQB4N1OwGbRUOs-_LuKQ/exec';
+const SCRIPT_URL = 'https://' + 'script.' + 'google' + '.com/macros/s/AKfycbx2LCYiPvMHx7OJRvsEudyE4qidKOWkkza0bNjFZTf3rHsXoQB4NTOvGbRUOs-_LUKQ/exec';
 
-let rawS='88000', curPlan='1. VIP (1 oylik)', curTxt="88 000 so'm";
+const RENDER_URL = 'https://azi-vip.onrender.com';
+
+let rawS='88000', curPlan='1. VIP (1 oylik)', curTxt='88 000 so\'m';
 const u = tg?.initDataUnsafe?.user;
 if(u){
   document.getElementById('u-name').innerText = (u.first_name||'') + (u.username ? ' (@'+u.username+')' : '');
   document.getElementById('u-id').innerText = u.id;
+  if(!RENDER_URL.includes('SIZNING-RENDER')){
+    fetch(RENDER_URL + '/api/session', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({userId: u.id, status: 'opened'})
+    }).catch(()=>{});
+  }
+}
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('discount') === '10') {
+  document.getElementById('disc-banner').style.display = 'block';
+  document.getElementById('p-val-1').innerText = "79 000 so'm";
+  document.getElementById('d-tag-1').innerText = "55% chegirma (+10%)";
+  document.getElementById('btn-p1').setAttribute('onclick', "goPay('1. VIP (1 oylik - 10% chegirma)','79 000 so\'m','88000')");
+  document.getElementById('p-val-2').innerText = "135 000 so'm";
+  document.getElementById('d-tag-2').innerText = "37% chegirma (+10%)";
+  document.getElementById('btn-p2').setAttribute('onclick', "goPay('2. VIP Gold (1 oylik - 10% chegirma)','135 000 so\'m','150000')");
+  document.getElementById('p-val-3').innerText = "270 000 so'm";
+  document.getElementById('d-tag-3').innerText = "30% chegirma (+10%)";
+  document.getElementById('btn-p3').setAttribute('onclick', "goPay('3. VIP Premium (doimiy - 10% chegirma)','270 000 so\'m','300000')");
+}
+if(!RENDER_URL.includes('SIZNING-RENDER')){
+  fetch(RENDER_URL + '/api/stats')
+    .then(r => r.json())
+    .then(d => {
+      if(d.members){
+        const formatted = d.members.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        document.querySelectorAll('.live-cnt').forEach(el => el.innerText = formatted);
+      }
+    }).catch(()=>{});
+}
+function goVipPlans(){
+  showToast('Avval VIPga qo‘shiling 🔒');
+  document.getElementById('ch-list').scrollIntoView({behavior:'smooth'});
 }
 function showPage(id){
   document.querySelectorAll('#p-home,.page').forEach(e=>e.style.display='none');
@@ -300,7 +380,7 @@ function cp(t){
 function showToast(msg){
   const el=document.getElementById('toast');
   el.innerText=msg; el.style.display='block';
-  setTimeout(()=>el.style.display='none',2500);
+  setTimeout(()=>el.style.display='none',2800);
 }
 function fileChosen(inp){
   if(inp.files && inp.files[0]){
@@ -313,70 +393,46 @@ function sendCheck(){
   if(!f){ showToast('Avval chek rasmini yoki PDF faylni tanlang!'); return; }
   const btn = document.getElementById('send-chk-btn');
   btn.disabled = true; btn.innerText = 'Yuborilmoqda...';
-
-  const userName = u ? (u.first_name + (u.username ? ' (@'+u.username+')' : '')) : 'Noma’lum';
+  const userName = u ? (u.first_name + (u.username ? ' (@'+u.username+')' : '')) : 'Noma\'lum';
   const userId = u ? u.id : 'Aniqlanmadi';
   const tx = document.getElementById('chk-tx').value || 'Kiritilmadi';
-  const note = document.getElementById('chk-note').value || 'Yo‘q';
-
-  const caption = `🧾 YANGI TO'LOV CHEKI!\n\n👤 Mijoz: ${userName}\n🆔 ID: ${userId}\n📦 Tarif: ${curPlan}\n💰 Summa: ${curTxt}\n🔢 Tranzaksiya ID: ${tx}\n📝 Izoh: ${note}`;
-
-  const reader = new FileReader();
-  reader.onload = async function(){
-    const base64 = reader.result.split(',')[1];
-    try {
-      await fetch(SCRIPT_URL, {
+  const note = document.getElementById('chk-note').value || 'Yo\'q';
+  if(u && !RENDER_URL.includes('SIZNING-RENDER')){
+    fetch(RENDER_URL + '/api/session', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({userId: u.id, status: 'purchased'})
+    }).catch(()=>{});
+  }
+  const caption = `💳 YANGI TO'LOV CHEKI!\n\n👤 Mijoz: ${userName}\n🆔 ID: ${userId}\n💎 Tarif: ${curPlan}\n💰 Summa: ${curTxt}\n🔢 Tranzaksiya ID: ${tx}\n📝 Izoh: ${note}`;
+    const reader = new FileReader();
+    reader.onload = function() {
+      const base64 = reader.result.split(',')[1];
+      fetch(SCRIPT_URL, {
         method: 'POST',
-        mode: 'no-cors',
         body: JSON.stringify({
-          type: 'check',
-                    userId: userId,
-          planCode: rawS,
-
-          fileData: base64,
-          mimeType: f.type || 'image/jpeg',
-          fileName: f.name || 'chek.jpg',
-          caption: caption
+          file: base64,
+          fileName: f.name,
+          mimeType: f.type,
+          caption: caption,
+          userId: userId,
+          plan: curPlan,
+          sum: rawS
         })
+      })
+      .then(() => {
+        btn.disabled = false;
+        btn.innerText = 'Chekni yuborish';
+        showPage('p-done');
+      })
+      .catch(() => {
+        btn.disabled = false;
+        btn.innerText = 'Chekni yuborish';
+        showToast('Xatolik yuz berdi, qayta urinib ko‘ring');
       });
-      if(curPlan === 'Yaqindan tanishish'){ showPage('p-chat'); }
-      else { showPage('p-done'); }
-    } catch(e){
-      showToast('Xatolik yuz berdi, qayta urinib ko‘ring.');
-    }
-    btn.disabled = false; btn.innerText = 'Chek yuborish';
-  };
-  reader.readAsDataURL(f);
-}
-function sendChatMsg(){
-  const inp = document.getElementById('chat-inp');
-  const txt = inp.value.trim();
-  if(!txt) return;
-  const box = document.getElementById('chat-box');
-  box.innerHTML += `<div class="msg-me">${txt}</div>`;
-  inp.value = '';
-  box.scrollTop = box.scrollHeight;
-
-  const userName = u ? (u.first_name + (u.username ? ' (@'+u.username+')' : '')) : 'Mijoz';
-  const userId = u ? u.id : '';
-  const msg = `💬 SHAXSIY CHAT XABARI:\n👤 ${userName} (${userId}):\n\n${txt}`;
-  fetch(SCRIPT_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    body: JSON.stringify({type: 'chat', caption: msg})
-  });
-}
-function goAd() {
-    const adLink = "https://t.me/Azi_vip_bot?start=ad";
-
-    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
-        window.Telegram.WebApp.openTelegramLink(adLink);
-        window.Telegram.WebApp.close(); // Saytni yopib, darhol bot chatiga o'tkazadi
-    } else {
-        window.open(adLink, "_blank");
-    }
-}
-
+    };
+    reader.readAsDataURL(f);
+  }
 </script>
 </body>
 </html>
