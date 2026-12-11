@@ -10,20 +10,19 @@ from telebot import types
 TOKEN = '9214135047:AAHHL9sHS2-sm-ihW5rvbfXLnOpLnta6ubE'
 ADMIN_ID = 8052159825
 CHANNEL_2_3_ID = -1005704575561
-WEBAPP_URL = 'https://github.io'
+WEBAPP_URL = 'https://' + 'azizamost265-dotcom.github.io/Azi_vip/?v=7'
 USERS_FILE = 'users.json'
 
 LINKS = {
-    '88000': 'https://t.me',
-    '150000': 'https://t.me',
-    '300000': 'https://t.me'
+    '88000': 'https://' + 't.me/+wals0GaOKXYwOWE6',
+    '150000': 'https://' + 't.me/+Da6Xj0jfeQcyMWZi',
+    '300000': 'https://' + 't.me/+Da6Xj0jfeQcyMWZi'
 }
 
 bot = telebot.TeleBot(TOKEN)
 user_data = {}
 abandoned_timers = {}
 app = Flask(__name__)
-
 
 def load_users():
     if os.path.exists(USERS_FILE):
@@ -34,14 +33,12 @@ def load_users():
             return set()
     return set()
 
-
 def save_user(uid):
     users = load_users()
     if uid not in users:
         users.add(uid)
         with open(USERS_FILE, 'w', encoding='utf-8') as f:
             json.dump(list(users), f)
-
 
 @app.after_request
 def add_cors_headers(response):
@@ -50,11 +47,9 @@ def add_cors_headers(response):
     response.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
     return response
 
-
 @app.route('/')
 def home():
     return "Aziza VIP Bot 24/7 ishlamoqda!"
-
 
 @app.route('/api/stats', methods=['GET'])
 def get_stats():
@@ -63,7 +58,6 @@ def get_stats():
     except Exception:
         count = 1420
     return jsonify({'members': count})
-
 
 @app.route('/api/session', methods=['POST', 'OPTIONS'])
 def track_session():
@@ -90,11 +84,10 @@ def track_session():
 
     return jsonify({'ok': True})
 
-
 def send_discount_offer(uid):
     try:
         markup = types.InlineKeyboardMarkup()
-        discount_url = f"{WEBAPP_URL}&discount=10"
+        discount_url = WEBAPP_URL + "&discount=10"
         markup.add(types.InlineKeyboardButton(
             "🎁 10% Chegirma bilan kirish",
             web_app=types.WebAppInfo(discount_url)
@@ -107,7 +100,6 @@ def send_discount_offer(uid):
         bot.send_message(uid, text, parse_mode="Markdown", reply_markup=markup)
     except Exception:
         pass
-
 
 @bot.message_handler(commands=['start'])
 def start(message):
@@ -127,7 +119,6 @@ def start(message):
             reply_markup=markup
         )
 
-
 @bot.message_handler(commands=['admin'])
 def admin_panel(message):
     if message.chat.id != ADMIN_ID:
@@ -142,7 +133,6 @@ def admin_panel(message):
         reply_markup=markup
     )
 
-
 @bot.callback_query_handler(func=lambda call: call.data == 'admin_broadcast')
 def ask_broadcast(call):
     if call.message.chat.id != ADMIN_ID:
@@ -155,7 +145,6 @@ def ask_broadcast(call):
         "✍️ Barcha foydalanuvchilarga yuboriladigan xabarni yozing (matn, rasm yoki video yuborishingiz mumkin):",
         reply_markup=markup
     )
-
 
 def start_ad(chat_id, user):
     user_data[chat_id] = {
@@ -177,7 +166,6 @@ def start_ad(chat_id, user):
         "*1/5. Reklama qayerda chiqishi kerak?*"
     )
     bot.send_message(chat_id, text, parse_mode="Markdown", reply_markup=markup)
-
 
 @bot.callback_query_handler(func=lambda call: call.data.startswith(('ok_', 'no_')))
 def handle_payment_decision(call):
@@ -220,7 +208,6 @@ def handle_payment_decision(call):
         except Exception as e:
             bot.answer_callback_query(call.id, f"Xatolik: {e}", show_alert=True)
 
-
 @bot.callback_query_handler(func=lambda call: call.data.startswith('ad_'))
 def callback_ad(call):
     chat_id = call.message.chat.id
@@ -251,7 +238,6 @@ def callback_ad(call):
         reply_markup=markup
     )
 
-
 @bot.message_handler(func=lambda m: m.chat.id == ADMIN_ID and m.reply_to_message is not None)
 def admin_reply(message):
     orig = message.reply_to_message.text or message.reply_to_message.caption or ""
@@ -263,7 +249,6 @@ def admin_reply(message):
             bot.reply_to(message, "✅ Xabar mijozga yuborildi!")
         except Exception as e:
             bot.reply_to(message, f"❌ Yuborilmadi: {e}")
-
 
 @bot.message_handler(content_types=['text', 'photo', 'video'])
 def handle_steps(message):
@@ -290,3 +275,42 @@ def handle_steps(message):
         return
 
     markup = types.InlineKeyboardMarkup()
+    markup.add(types.InlineKeyboardButton("❌ Bekor qilish", callback_data="ad_cancel"))
+
+    if step == 2:
+        user_data[chat_id]['about'] = message.text or message.caption or "Media fayl yuborildi"
+        user_data[chat_id]['media'] = message
+        user_data[chat_id]['step'] = 3
+        bot.send_message(chat_id, "*3/5. Reklama byudjetingiz qancha?* (Qancha pul ajratmoqchisiz?):", parse_mode="Markdown", reply_markup=markup)
+    elif step == 3:
+        user_data[chat_id]['budget'] = message.text
+        user_data[chat_id]['step'] = 4
+        bot.send_message(chat_id, "*4/5. Reklama qachon va necha kunga chiqishi kerak?*:", parse_mode="Markdown", reply_markup=markup)
+    elif step == 4:
+        user_data[chat_id]['time'] = message.text
+        user_data[chat_id]['step'] = 5
+        bot.send_message(chat_id, "*5/5. Bog‘lanish uchun Telegram username yoki telefon raqamingizni yozing:*", parse_mode="Markdown", reply_markup=markup)
+    elif step == 5:
+        user_data[chat_id]['contact'] = message.text
+        d = user_data.pop(chat_id)
+        admin_text = (
+            f"📢 *YANGI REKLAMA BUYURTMASI!*\n\n"
+            f"👤 *Mijoz:* {d.get('user')} (`{d.get('id')}`)\n"
+            f"📍 *Joyi:* {d.get('place')}\n"
+            f"📝 *Haqida:* {d.get('about')}\n"
+            f"💰 *Byudjet:* {d.get('budget')}\n"
+            f"⏳ *Muddat:* {d.get('time')}\n"
+            f"📞 *Aloqa:* {d.get('contact')}"
+        )
+        bot.send_message(ADMIN_ID, admin_text, parse_mode="Markdown")
+        if 'media' in d and d['media'].content_type in ['photo', 'video']:
+            bot.forward_message(ADMIN_ID, chat_id, d['media'].message_id)
+        bot.send_message(chat_id, "✅ *Arizangiz qabul qilindi!* Tez orada admin ko‘rib chiqib, o‘zi bog‘lanadi.", parse_mode="Markdown")
+
+def run_bot():
+    bot.infinity_polling()
+
+if __name__ == '__main__':
+    threading.Thread(target=run_bot).start()
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
