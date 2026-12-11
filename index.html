@@ -322,7 +322,7 @@ const u = tg?.initDataUnsafe?.user;
 if(u){
   document.getElementById('u-name').innerText = (u.first_name||'') + (u.username ? ' (@'+u.username+')' : '');
   document.getElementById('u-id').innerText = u.id;
-  if(!RENDER_URL.includes('SIZNING-RENDER')){
+  if(RENDER_URL){
     fetch(RENDER_URL + '/api/session', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
@@ -343,7 +343,7 @@ if (urlParams.get('discount') === '10') {
   document.getElementById('d-tag-3').innerText = "30% chegirma (+10%)";
   document.getElementById('btn-p3').setAttribute('onclick', "goPay('3. VIP Premium (doimiy - 10% chegirma)','270 000 so\'m','300000')");
 }
-if(!RENDER_URL.includes('SIZNING-RENDER')){
+if(RENDER_URL){
   fetch(RENDER_URL + '/api/stats')
     .then(r => r.json())
     .then(d => {
