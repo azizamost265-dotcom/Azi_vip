@@ -357,13 +357,15 @@ function goVipPlans(){
   showToast('Avval VIPga qo‘shiling 🔒');
   document.getElementById('ch-list').scrollIntoView({behavior:'smooth'});
 }
-function goAd(){
+  function goAd(){
+  const adUrl = 'https://' + 't.me/Azi_vip_bot?start=ad';
   if (tg) {
-    tg.openTelegramLink('https://t.me');
+    tg.openTelegramLink(adUrl);
   } else {
-    window.open('https://t.me', '_blank');
+    window.open(adUrl, '_blank');
   }
 }
+
 
   function showPage(id){
   document.querySelectorAll('#p-home,.page').forEach(e=>e.style.display='none');
