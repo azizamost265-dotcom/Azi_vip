@@ -408,7 +408,7 @@ function sendCheck(){
   const userId = u ? u.id : 'Aniqlanmadi';
   const tx = document.getElementById('chk-tx').value || 'Kiritilmadi';
   const note = document.getElementById('chk-note').value || 'Yo\'q';
-  if(u && !RENDER_URL.includes('SIZNING-RENDER')){
+  if(u && RENDER_URL){
     fetch(RENDER_URL + '/api/session', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
@@ -424,13 +424,13 @@ function sendCheck(){
               mode: 'no-cors',
 
         body: JSON.stringify({
-          file: base64,
+                    fileData: base64,
           fileName: f.name,
           mimeType: f.type,
           caption: caption,
           userId: userId,
-          plan: curPlan,
-          sum: rawS
+          planCode: rawS
+
         })
       })
       .then(() => {
