@@ -7,7 +7,7 @@ from flask import Flask, request, jsonify
 import telebot
 from telebot import types
 
-TOKEN = '9214135047:AAHHL9sHS2-sm-ihW5rvbfXLnOpLnta6ubE'
+TOKEN = '9214135047:AAHHL9sHS2-sn-ihW5rYbfXLnOpLmta6ubE'
 ADMIN_ID = 8052159825
 CHANNEL_2_3_ID = -1005704575561
 WEBAPP_URL = 'https://' + 'azizamost265-dotcom.github.io/Azi_vip/?v=7'
